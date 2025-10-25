@@ -9,6 +9,8 @@ info:
   license:
     name: Internal Use Only
   version: '1.0'
+servers:
+  - url: https://wbc-proxy-test.coronation.ng/app
 components:
   schemas:
     AccountCreationInfo:
