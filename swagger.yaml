@@ -1,718 +1,6185 @@
----
-swagger: "2.0"
+openapi: 3.0.1
 info:
-  description: "This is a sample server Petstore server.  You can find out more about\
-    \ Swagger at [http://swagger.io](http://swagger.io) or on [irc.freenode.net, #swagger](http://swagger.io/irc/).\
-    \  For this sample, you can use the api key `special-key` to test the authorization\
-    \ filters."
-  version: "1.0.5"
-  title: "Swagger Petstore"
-  termsOfService: "http://swagger.io/terms/"
+  title: Wealth By Coronation Backend APIs
+  description: A middleware project that connects data sources for information exchange.
+  termsOfService: https://www.coronation.ng/privacy-and-cookie-policy/
   contact:
-    email: "apiteam@swagger.io"
+    name: Coronation Technology
+    email: backend@coronationtechnology.com
   license:
-    name: "Apache 2.0"
-    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
-host: "petstore.swagger.io"
-basePath: "/v2"
+    name: Internal Use Only
+  version: '1.0'
+components:
+  schemas:
+    AccountCreationInfo:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/CreationStatus'
+        step:
+          $ref: '#/components/schemas/CreationStep'
+        comment:
+          type: string
+          nullable: true
+        payload:
+          type: string
+          nullable: true
+        url:
+          type: string
+          nullable: true
+        createdDate:
+          type: string
+          format: date-time
+      additionalProperties: false
+    AccountCreationType:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      type: integer
+      format: int32
+    APIInfoModel:
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        userMessage:
+          type: string
+          nullable: true
+        enum:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+      additionalProperties: false
+    AssetStatusData:
+      type: object
+      properties:
+        requestID:
+          type: string
+          nullable: true
+        custAID:
+          type: string
+          nullable: true
+        fundCode:
+          type: string
+          nullable: true
+        txnType:
+          type: string
+          nullable: true
+        receivedDate:
+          type: string
+          format: date-time
+        amount:
+          type: number
+          format: double
+        approvalStatus:
+          type: string
+          nullable: true
+        approvalDate:
+          type: string
+          format: date-time
+          nullable: true
+        effectiveDate:
+          type: string
+          format: date-time
+          nullable: true
+      additionalProperties: false
+    BalanceResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/CustomerBalance'
+      additionalProperties: false
+    BankAcctInfoResponseDto:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        bankName:
+          type: string
+          nullable: true
+        virtualNUBAN:
+          type: string
+          nullable: true
+        cscs:
+          type: string
+          nullable: true
+        chn:
+          type: string
+          nullable: true
+      additionalProperties: false
+    BankListResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/BankMapFull'
+          nullable: true
+      additionalProperties: false
+    BankMapFull:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        camName:
+          type: string
+          nullable: true
+        cosecName:
+          type: string
+          nullable: true
+        cbnCode:
+          type: string
+          nullable: true
+        bankSortCode:
+          type: string
+          nullable: true
+        camCode:
+          type: string
+          nullable: true
+        cosecCode:
+          type: string
+          nullable: true
+      additionalProperties: false
+    BankResolutionPayload:
+      required:
+      - accountNumber
+      - cbnCode
+      type: object
+      properties:
+        accountNumber:
+          type: string
+        cbnCode:
+          type: string
+      additionalProperties: false
+    BrokerageAccountResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        brokageBalance:
+          type: number
+          format: double
+        accountInfo:
+          $ref: '#/components/schemas/CreditAccountInfo'
+      additionalProperties: false
+    BrokerageAccountWalletResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        brokageBalanceBefore:
+          type: number
+          format: double
+        brokageBalanceAfter:
+          type: number
+          format: double
+        walletBalanceBefore:
+          type: number
+          format: double
+        walletBalanceAfter:
+          type: number
+          format: double
+      additionalProperties: false
+    BVNPayload:
+      required:
+      - bvn
+      type: object
+      properties:
+        bvn:
+          type: string
+      additionalProperties: false
+    BVNResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/ValidateBVNDataBasic'
+        smsSent:
+          type: boolean
+      additionalProperties: false
+    CheckAssetStatusResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/AssetStatusData'
+      additionalProperties: false
+    ClientAUMDataCam:
+      type: object
+      properties:
+        valueDate:
+          type: string
+          nullable: true
+        fundCode:
+          type: string
+          nullable: true
+        custAID:
+          type: string
+          nullable: true
+        aum:
+          type: string
+          nullable: true
+      additionalProperties: false
+    ClientAUMDataCosec:
+      type: object
+      properties:
+        custAID:
+          type: string
+          nullable: true
+        stockCode:
+          type: string
+          nullable: true
+        totalUnits:
+          type: string
+          nullable: true
+        marketValue:
+          type: string
+          nullable: true
+      additionalProperties: false
+    ClientAUMResponseCam:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClientAUMDataCam'
+          nullable: true
+      additionalProperties: false
+    ClientAUMResponseCosec:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClientAUMDataCosec'
+          nullable: true
+      additionalProperties: false
+    CmbData:
+      type: object
+      properties:
+        accountNumber:
+          type: string
+          nullable: true
+        accountName:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        bankName:
+          type: string
+          nullable: true
+        productId:
+          type: string
+          nullable: true
+      additionalProperties: false
+    CommercialPaperData:
+      type: object
+      properties:
+        cpid:
+          type: string
+          nullable: true
+        cpName:
+          type: string
+          nullable: true
+        totalCPValue:
+          type: number
+          format: double
+        currentCPValue:
+          type: number
+          format: double
+        cpGrowthValue:
+          type: number
+          format: double
+        entryValue:
+          type: number
+          format: double
+        interestRate:
+          type: number
+          format: double
+        maturityDate:
+          type: string
+          format: date-time
+        tenor:
+          type: integer
+          format: int32
+        imageUrl:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      additionalProperties: false
+    CompanyProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        symbol:
+          type: string
+          nullable: true
+        auditor:
+          type: string
+          nullable: true
+        boardOfDirectors:
+          type: string
+          nullable: true
+        companyAddress:
+          type: string
+          nullable: true
+        companyName:
+          type: string
+          nullable: true
+        companySecretary:
+          type: string
+          nullable: true
+        dateListed:
+          type: string
+          nullable: true
+        dateOfIncorporation:
+          type: string
+          nullable: true
+        directorsDealings:
+          type: string
+          nullable: true
+        documents:
+          type: string
+          nullable: true
+        email:
+          type: string
+          nullable: true
+        fax:
+          type: string
+          nullable: true
+        latestDisclosures:
+          type: string
+          nullable: true
+        marketClassification:
+          type: string
+          nullable: true
+        natureOfBusiness:
+          type: string
+          nullable: true
+        registrar:
+          type: string
+          nullable: true
+        sector:
+          type: string
+          nullable: true
+        subSector:
+          type: string
+          nullable: true
+        telephone:
+          type: string
+          nullable: true
+        ticker:
+          type: string
+          nullable: true
+        website:
+          type: string
+          nullable: true
+      additionalProperties: false
+    CompanyProfileListResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompanyProfile'
+          nullable: true
+      additionalProperties: false
+    CompanyProfileResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/CompanyProfile'
+      additionalProperties: false
+    CosecBalanceData:
+      type: object
+      properties:
+        accountID:
+          type: string
+          nullable: true
+        sub:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        type:
+          type: string
+          nullable: true
+        sumOfAmount:
+          type: string
+          nullable: true
+      additionalProperties: false
+    CreateCPVirtualAccountReqDto:
+      required:
+      - userId
+      type: object
+      properties:
+        userId:
+          type: string
+      additionalProperties: false
+    CreateCPVirtualAccountResDto:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/CreateVirtualAccountData'
+      additionalProperties: false
+    CreateExistingPlatformCustomerModelDto:
+      required:
+      - appId
+      - bvn
+      type: object
+      properties:
+        bvn:
+          type: string
+        appId:
+          type: string
+      additionalProperties: false
+    CreateOrUpdateCustomerModel:
+      type: object
+      properties:
+        surname:
+          type: string
+          nullable: true
+        firstName:
+          type: string
+          nullable: true
+        accountType:
+          type: string
+          nullable: true
+        businessRegistrationNumber:
+          type: string
+          nullable: true
+        title:
+          type: string
+          nullable: true
+        othernames:
+          type: string
+          nullable: true
+        compName:
+          type: string
+          nullable: true
+        sex:
+          $ref: '#/components/schemas/Sex'
+        dateOfBirth:
+          type: string
+          nullable: true
+        permanentAddress:
+          type: string
+          nullable: true
+        governmentArea:
+          type: string
+          nullable: true
+        nationality:
+          type: string
+          nullable: true
+        postalCode:
+          type: string
+          nullable: true
+        telephone:
+          type: string
+          nullable: true
+        emailAddress:
+          type: string
+          nullable: true
+        bankAcctNumber:
+          type: string
+          nullable: true
+        bankCode:
+          type: string
+          nullable: true
+        bankCodePlatform:
+          type: string
+          nullable: true
+        bankCodePlatformCosec:
+          type: string
+          nullable: true
+        bankCodePlatformCam:
+          type: string
+          nullable: true
+        bankName:
+          type: string
+          nullable: true
+        nextOfKin:
+          type: string
+          nullable: true
+        nextOfKinPhoneNumber:
+          type: string
+          nullable: true
+        mothersMaidenName:
+          type: string
+          nullable: true
+        bankAcctName:
+          type: string
+          nullable: true
+        city:
+          type: string
+          nullable: true
+        country:
+          type: string
+          nullable: true
+        identityDocumentType:
+          type: string
+          nullable: true
+        identityDocumentNumber:
+          type: string
+          nullable: true
+        state:
+          type: string
+          nullable: true
+        branchCode:
+          type: string
+          nullable: true
+        bvn:
+          type: string
+          nullable: true
+        appId:
+          type: string
+          nullable: true
+        firebaseToken:
+          type: string
+          nullable: true
+        kycDocuments:
+          type: array
+          items:
+            $ref: '#/components/schemas/KYCDocumentDto'
+          nullable: true
+      additionalProperties: false
+    CreateOrUpdateCustomerModelDto:
+      required:
+      - accountType
+      - appId
+      - bankAcctName
+      - bankAcctNumber
+      - bankCode
+      - bvn
+      - city
+      - country
+      - emailAddress
+      - firstName
+      - identityDocumentNumber
+      - identityDocumentType
+      - mothersMaidenName
+      - nationality
+      - nextOfKin
+      - nextOfKinPhoneNumber
+      - permanentAddress
+      - state
+      - surname
+      - telephone
+      type: object
+      properties:
+        surname:
+          type: string
+        firstName:
+          type: string
+        accountType:
+          type: string
+        businessRegistrationNumber:
+          type: string
+          nullable: true
+        title:
+          type: string
+          nullable: true
+        othernames:
+          type: string
+          nullable: true
+        sex:
+          $ref: '#/components/schemas/Sex'
+        dateOfBirth:
+          type: string
+          nullable: true
+        permanentAddress:
+          type: string
+        governmentArea:
+          type: string
+          nullable: true
+        nationality:
+          type: string
+        telephone:
+          type: string
+        emailAddress:
+          type: string
+        bankAcctNumber:
+          type: string
+        bankCode:
+          type: string
+        nextOfKin:
+          type: string
+        nextOfKinPhoneNumber:
+          type: string
+        mothersMaidenName:
+          type: string
+        bankAcctName:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        identityDocumentType:
+          type: string
+        identityDocumentNumber:
+          type: string
+        state:
+          type: string
+        bvn:
+          type: string
+        appId:
+          type: string
+        kycDocuments:
+          type: array
+          items:
+            $ref: '#/components/schemas/KYCDocumentDto'
+          nullable: true
+        channelSource:
+          type: string
+          nullable: true
+        firebaseToken:
+          type: string
+          nullable: true
+      additionalProperties: false
+    CreateVirtualAccountData:
+      type: object
+      properties:
+        accountName:
+          type: string
+          nullable: true
+        bankName:
+          type: string
+          nullable: true
+        accountNumber:
+          type: string
+          nullable: true
+      additionalProperties: false
+    CreationStatus:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      type: integer
+      format: int32
+    CreationStep:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      type: integer
+      format: int32
+    CreditAccountInfo:
+      type: object
+      properties:
+        accountNumber:
+          type: string
+          nullable: true
+        bankCBNCode:
+          type: string
+          nullable: true
+        bankName:
+          type: string
+          nullable: true
+      additionalProperties: false
+    CustomerAccount:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        dateCreated:
+          type: string
+          format: date-time
+        dateUpdated:
+          type: string
+          format: date-time
+        wallet:
+          $ref: '#/components/schemas/WovenData'
+        accounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/CmbData'
+          nullable: true
+        infoware:
+          $ref: '#/components/schemas/InfowareData'
+        bioData:
+          $ref: '#/components/schemas/CreateOrUpdateCustomerModel'
+        isTestAccount:
+          type: boolean
+        accountCreationType:
+          $ref: '#/components/schemas/AccountCreationType'
+        appId:
+          type: string
+          nullable: true
+        channelSource:
+          type: string
+          nullable: true
+        creationInfo:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccountCreationInfo'
+          nullable: true
+      additionalProperties: false
+    CustomerBalance:
+      type: object
+      properties:
+        wallet:
+          $ref: '#/components/schemas/WovenBalance'
+        cosec:
+          type: array
+          items:
+            $ref: '#/components/schemas/CosecBalanceData'
+          nullable: true
+      additionalProperties: false
+    CustomerCSCSData:
+      type: object
+      properties:
+        custAID:
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+        cscsAcctNo:
+          type: string
+          nullable: true
+        chn:
+          type: string
+          nullable: true
+        cscsTrackingNo:
+          type: string
+          nullable: true
+        cscsRequireClear:
+          type: boolean
+        cscsAcquireHasError:
+          type: boolean
+        cscsLastError:
+          type: string
+          nullable: true
+      additionalProperties: false
+    CustomerDataCosecResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/GetCustomerDataCosecModel'
+          nullable: true
+      additionalProperties: false
+    CustomerDataResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/GetCustomerDataModel'
+          nullable: true
+      additionalProperties: false
+    CustomerExistBVNCheckResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        isCustomerExist:
+          type: boolean
+      additionalProperties: false
+    CustomerKYCUpdateGenericPayload:
+      type: object
+      properties:
+        kycDocuments:
+          type: array
+          items:
+            $ref: '#/components/schemas/KYCDocumentGenericDto'
+          nullable: true
+      additionalProperties: false
+    CustomerKYCUpdatePayload:
+      type: object
+      properties:
+        kycDocuments:
+          type: array
+          items:
+            $ref: '#/components/schemas/KYCDocumentDto'
+          nullable: true
+      additionalProperties: false
+    CustomerOpenOrdersData:
+      type: object
+      properties:
+        stockCode:
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+        txnType:
+          type: string
+          nullable: true
+        qty:
+          type: string
+          nullable: true
+        orderDate:
+          type: string
+          nullable: true
+        quotePrice:
+          type: string
+          nullable: true
+        currentPrice:
+          type: string
+          nullable: true
+        limitPrice:
+          type: string
+          nullable: true
+        inTheMkt:
+          type: string
+          nullable: true
+        id:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        txnDate:
+          type: string
+          nullable: true
+      additionalProperties: false
+    CustomerOpenOrdersResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerOpenOrdersData'
+          nullable: true
+      additionalProperties: false
+    CustomerPortfolioTransactionData:
+      type: object
+      properties:
+        dateAlloted:
+          type: string
+          nullable: true
+        txnType:
+          type: string
+          nullable: true
+        stockCode:
+          type: string
+          nullable: true
+        qty:
+          type: string
+          nullable: true
+        unitPrice:
+          type: string
+          nullable: true
+        consideration:
+          type: string
+          nullable: true
+        fees:
+          type: string
+          nullable: true
+        proceeds:
+          type: string
+          nullable: true
+      additionalProperties: false
+    CustomerPortfolioTransactionsResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        customerInformation:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerPortfolioTransactionData'
+          nullable: true
+      additionalProperties: false
+    CustomerRejectedOrderData:
+      type: object
+      properties:
+        stockCode:
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+        txnType:
+          type: string
+          nullable: true
+        qty:
+          type: string
+          nullable: true
+        orderDate:
+          type: string
+          nullable: true
+        tradeDate:
+          type: string
+          nullable: true
+        quotePrice:
+          type: string
+          nullable: true
+        priceLimit:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        id:
+          type: string
+          nullable: true
+      additionalProperties: false
+    CustomerRejectedOrdersResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        customerInformation:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerRejectedOrderData'
+          nullable: true
+      additionalProperties: false
+    eCustomerDataResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/CustomerAccount'
+      additionalProperties: false
+    ExecutedOrdersData:
+      type: object
+      properties:
+        tradeDate:
+          type: string
+          nullable: true
+        symbol:
+          type: string
+          nullable: true
+        qty:
+          type: string
+          nullable: true
+        estAmt:
+          type: string
+          nullable: true
+        unitPrice:
+          type: string
+          nullable: true
+        txnType:
+          type: string
+          nullable: true
+        orderId:
+          type: string
+          nullable: true
+        customerId:
+          type: string
+          nullable: true
+      additionalProperties: false
+    ExecutedOrdersResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        customerInformation:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExecutedOrdersData'
+          nullable: true
+      additionalProperties: false
+    FactSheetData:
+      type: object
+      properties:
+        fundCode:
+          type: string
+          nullable: true
+        fundName:
+          type: string
+          nullable: true
+        fundLaunchDate:
+          type: string
+          format: date-time
+        fundType:
+          type: string
+          nullable: true
+        assetClass:
+          type: string
+          nullable: true
+        riskProfile:
+          type: string
+          nullable: true
+        benchmark:
+          type: string
+          nullable: true
+        currency:
+          type: string
+          nullable: true
+        accounting:
+          type: string
+          nullable: true
+        incomeDistribution:
+          type: string
+          nullable: true
+        minimumHoldingPeriod:
+          type: string
+          nullable: true
+        minimumInitialTransaction:
+          type: string
+          nullable: true
+        minimumAdditionalTransaction:
+          type: string
+          nullable: true
+        managementFees:
+          type: number
+          format: double
+        entryCharge:
+          type: string
+          nullable: true
+        exitCharge:
+          type: string
+          nullable: true
+        earlyRedemptionCharge:
+          type: string
+          nullable: true
+        aboutFund:
+          type: string
+          nullable: true
+        yieldType:
+          type: string
+          nullable: true
+        yield:
+          type: number
+          format: double
+          nullable: true
+        offerprice:
+          type: number
+          format: double
+          nullable: true
+        logic:
+          type: number
+          format: double
+          nullable: true
+        quarter:
+          type: string
+          nullable: true
+        benchmarkReturn:
+          type: number
+          format: double
+          nullable: true
+        ytdAtQuarterEnd:
+          type: number
+          format: double
+          nullable: true
+        outperformance:
+          type: number
+          format: double
+          nullable: true
+        expenseRatio:
+          type: string
+          nullable: true
+        prospectus:
+          type: string
+          nullable: true
+        trustdeed:
+          type: string
+          nullable: true
+      additionalProperties: false
+    FeeType:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      type: integer
+      format: int32
+    FetchWithBVNData:
+      type: object
+      properties:
+        wallet:
+          $ref: '#/components/schemas/WovenData'
+        id:
+          type: string
+          nullable: true
+        appId:
+          type: string
+          nullable: true
+      additionalProperties: false
+    FetchWithBVNFullData:
+      type: object
+      properties:
+        isUserExistOnMiddleware:
+          type: boolean
+        isUserExistOnPlatform:
+          type: boolean
+        isSkipOnboardingPayload:
+          type: boolean
+        isCamCreated:
+          type: boolean
+        isCosecCreated:
+          type: boolean
+        isWalletCreated:
+          type: boolean
+        appId:
+          type: string
+          nullable: true
+      additionalProperties: false
+    FetchWithBVNFullResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/FetchWithBVNFullData'
+        userId:
+          type: string
+          nullable: true
+      additionalProperties: false
+    FetchWithBVNResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/FetchWithBVNData'
+      additionalProperties: false
+    FieldMatchesBasic:
+      type: object
+      properties:
+        firsname:
+          type: boolean
+        lastname:
+          type: boolean
+      additionalProperties: false
+    FundAccountPayloadAccessDto:
+      required:
+      - amount
+      - userId
+      type: object
+      properties:
+        amount:
+          type: number
+          format: double
+        userId:
+          type: string
+      additionalProperties: false
+    FundAccountPayloadDto:
+      required:
+      - reference
+      - userId
+      type: object
+      properties:
+        reference:
+          type: string
+        userId:
+          type: string
+      additionalProperties: false
+    FundBrokerageAccountPayloadDto:
+      required:
+      - amount
+      - reference
+      - userId
+      type: object
+      properties:
+        amount:
+          type: number
+          format: double
+        userId:
+          type: string
+        reference:
+          type: string
+      additionalProperties: false
+    FundFactSheetResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FactSheetData'
+          nullable: true
+      additionalProperties: false
+    FundFee:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        fundCode:
+          type: string
+          nullable: true
+        managementFees:
+          type: number
+          format: double
+        entryCharge:
+          type: string
+          nullable: true
+        exitCharge:
+          type: string
+          nullable: true
+        earlyRedemptionCharge:
+          type: number
+          format: double
+      additionalProperties: false
+    FundFeeResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FundFee'
+          nullable: true
+      additionalProperties: false
+    FundHistoryChartData:
+      type: object
+      properties:
+        productName:
+          type: string
+          nullable: true
+        productCode:
+          type: string
+          nullable: true
+        productType:
+          type: string
+          nullable: true
+        custAID:
+          type: string
+          nullable: true
+        totalAssetValue:
+          type: number
+          format: double
+          nullable: true
+        valuationDate:
+          type: string
+          format: date-time
+          nullable: true
+      additionalProperties: false
+    FundHistoryChartResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/FundHistoryChartData'
+      additionalProperties: false
+    FundHistoryPriceData:
+      type: object
+      properties:
+        valuationDate:
+          type: string
+          format: date-time
+        bidPrice:
+          type: number
+          format: double
+        offerPrice:
+          type: number
+          format: double
+      additionalProperties: false
+    FundHistoryPriceResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FundHistoryPriceData'
+          nullable: true
+      additionalProperties: false
+    FundHistorySubsciptionData:
+      type: object
+      properties:
+        valueDate:
+          type: string
+          format: date-time
+        fundName:
+          type: string
+          nullable: true
+        subscription:
+          type: number
+          format: double
+        price:
+          type: number
+          format: double
+        code:
+          type: string
+          nullable: true
+        mktValue:
+          type: number
+          format: double
+      additionalProperties: false
+    FundHistorySubsciptionsResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FundHistorySubsciptionData'
+          nullable: true
+      additionalProperties: false
+    FundHistoryTransactionData:
+      type: object
+      properties:
+        valueDate:
+          type: string
+          format: date-time
+        description:
+          type: string
+          nullable: true
+        credit:
+          type: number
+          format: double
+        debit:
+          type: number
+          format: double
+      additionalProperties: false
+    FundHistoryTransactionsResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FundHistoryTransactionData'
+          nullable: true
+      additionalProperties: false
+    FundMoveAccountPayloadDto:
+      required:
+      - amount
+      - userId
+      type: object
+      properties:
+        amount:
+          type: number
+          format: double
+        userId:
+          type: string
+      additionalProperties: false
+    FundPerformanceYieldData:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date-time
+        fundCode:
+          type: string
+          nullable: true
+        offerPrice:
+          type: string
+          nullable: true
+        yield:
+          type: number
+          format: double
+        yieldType:
+          type: string
+          nullable: true
+      additionalProperties: false
+    FundPerformanceYieldResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FundPerformanceYieldData'
+          nullable: true
+      additionalProperties: false
+    FundSubRedPayloadDto:
+      required:
+      - amount
+      - fundCode
+      - userId
+      type: object
+      properties:
+        reference:
+          type: string
+          nullable: true
+        userId:
+          type: string
+        fundCode:
+          type: string
+        amount:
+          type: number
+          format: double
+        narration:
+          type: string
+          nullable: true
+      additionalProperties: false
+    GeneralEnviroment:
+      enum:
+      - 0
+      - 1
+      - 2
+      type: integer
+      format: int32
+    GeneralResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          nullable: true
+        count:
+          type: integer
+          format: int32
+          readOnly: true
+      additionalProperties: false
+    GenericPaymentModelInput:
+      type: object
+      properties:
+        userId:
+          type: string
+          nullable: true
+        purpose:
+          type: string
+          nullable: true
+        amount:
+          type: number
+          format: double
+      additionalProperties: false
+    GetCPVirtualAccountResDto:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/GetVirtualAccountData'
+      additionalProperties: false
+    GetCustomerDataCosecModel:
+      type: object
+      properties:
+        custAID:
+          type: string
+          nullable: true
+        contact:
+          type: string
+          nullable: true
+        lastName:
+          type: string
+          nullable: true
+        firstName:
+          type: string
+          nullable: true
+        middleName:
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+        title:
+          type: string
+          nullable: true
+        nationality:
+          type: string
+          nullable: true
+        clientType:
+          type: string
+          nullable: true
+        branchCode:
+          type: string
+          nullable: true
+        contactDate:
+          type: string
+          nullable: true
+        accountOfficer_ID:
+          type: string
+          nullable: true
+        accountOfficer:
+          type: string
+          nullable: true
+        address1:
+          type: string
+          nullable: true
+        address2:
+          type: string
+          nullable: true
+        city:
+          type: string
+          nullable: true
+        state:
+          type: string
+          nullable: true
+        country:
+          type: string
+          nullable: true
+        phone1:
+          type: string
+          nullable: true
+        phone2:
+          type: string
+          nullable: true
+        phone3:
+          type: string
+          nullable: true
+        fax:
+          type: string
+          nullable: true
+        email1:
+          type: string
+          nullable: true
+        email2:
+          type: string
+          nullable: true
+        nextOfKin:
+          type: string
+          nullable: true
+        relationship:
+          type: string
+          nullable: true
+        website:
+          type: string
+          nullable: true
+        birthDay:
+          type: string
+          nullable: true
+        anniversary:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        yahooMsgID:
+          type: string
+          nullable: true
+        msnMsgID2:
+          type: string
+          nullable: true
+        skypeID:
+          type: string
+          nullable: true
+        custom1:
+          type: string
+          nullable: true
+        custom2:
+          type: string
+          nullable: true
+        createdBy:
+          type: string
+          nullable: true
+        createDate:
+          type: string
+          nullable: true
+        phone1_Normalized:
+          type: string
+          nullable: true
+        id:
+          type: string
+          nullable: true
+        profession:
+          type: string
+          nullable: true
+        phoneNoofKin:
+          type: string
+          nullable: true
+        emailAddofKin:
+          type: string
+          nullable: true
+        nameofKin:
+          type: string
+          nullable: true
+        relationshipofKin:
+          type: string
+          nullable: true
+        corpoarateIncNo:
+          type: string
+          nullable: true
+        corporateDateFounded:
+          type: string
+          nullable: true
+        clientMotherMaidenName:
+          type: string
+          nullable: true
+        contactAddresNextofKin:
+          type: string
+          nullable: true
+        category:
+          type: string
+          nullable: true
+        designation:
+          type: string
+          nullable: true
+        unit:
+          type: string
+          nullable: true
+        lga:
+          type: string
+          nullable: true
+        stateOfOrigin:
+          type: string
+          nullable: true
+        maritalStat:
+          type: string
+          nullable: true
+        nameofEmpKin:
+          type: string
+          nullable: true
+        addressokEmpKin:
+          type: string
+          nullable: true
+        phonenoEmp:
+          type: string
+          nullable: true
+        relationshipofEmpKin:
+          type: string
+          nullable: true
+        pensionNoEmp:
+          type: string
+          nullable: true
+        pensionPFAEmp:
+          type: string
+          nullable: true
+        basicPayEmp:
+          type: string
+          nullable: true
+        grossPayEmp:
+          type: string
+          nullable: true
+        firstPromo:
+          type: string
+          nullable: true
+        secondPromo:
+          type: string
+          nullable: true
+        thirdPromo:
+          type: string
+          nullable: true
+        yearNYSC:
+          type: string
+          nullable: true
+        clientCategory:
+          type: string
+          nullable: true
+        riskinessLevel:
+          type: string
+          nullable: true
+        pep:
+          type: string
+          nullable: true
+        idNumber:
+          type: string
+          nullable: true
+        typeofIDIND:
+          type: string
+          nullable: true
+        typeofIDCORP:
+          type: string
+          nullable: true
+        occupation:
+          type: string
+          nullable: true
+        company:
+          type: string
+          nullable: true
+        employmentType:
+          type: string
+          nullable: true
+        bankName:
+          type: string
+          nullable: true
+        bankAccountNumber:
+          type: string
+          nullable: true
+        bvn:
+          type: string
+          nullable: true
+        meansofID:
+          type: string
+          nullable: true
+        meansofIDExpirationDate:
+          type: string
+          nullable: true
+        nextofKinName:
+          type: string
+          nullable: true
+        nextofKinRelationship:
+          type: string
+          nullable: true
+        nextofKinContactAddress:
+          type: string
+          nullable: true
+        nextofKinPhoneNo:
+          type: string
+          nullable: true
+        nextofKinEmailAddress:
+          type: string
+          nullable: true
+        peP2:
+          type: string
+          nullable: true
+        customerBVN:
+          type: string
+          nullable: true
+        vNUBAN:
+          type: string
+          nullable: true
+        tierClassification:
+          type: string
+          nullable: true
+        previousCHN:
+          type: string
+          nullable: true
+      additionalProperties: false
+    GetCustomerDataModel:
+      type: object
+      properties:
+        custAID:
+          type: string
+          nullable: true
+        contact:
+          type: string
+          nullable: true
+        lastName:
+          type: string
+          nullable: true
+        firstName:
+          type: string
+          nullable: true
+        middleName:
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+        title:
+          type: string
+          nullable: true
+        nationality:
+          type: string
+          nullable: true
+        clientType:
+          type: string
+          nullable: true
+        branchCode:
+          type: string
+          nullable: true
+        contactDate:
+          type: string
+          nullable: true
+        accountOfficer_ID:
+          type: string
+          nullable: true
+        accountOfficer:
+          type: string
+          nullable: true
+        address1:
+          type: string
+          nullable: true
+        address2:
+          type: string
+          nullable: true
+        city:
+          type: string
+          nullable: true
+        state:
+          type: string
+          nullable: true
+        country:
+          type: string
+          nullable: true
+        phone1:
+          type: string
+          nullable: true
+        phone2:
+          type: string
+          nullable: true
+        phone3:
+          type: string
+          nullable: true
+        fax:
+          type: string
+          nullable: true
+        email1:
+          type: string
+          nullable: true
+        email2:
+          type: string
+          nullable: true
+        nextOfKin2:
+          type: string
+          nullable: true
+        relationship:
+          type: string
+          nullable: true
+        website:
+          type: string
+          nullable: true
+        birthDay:
+          type: string
+          nullable: true
+        anniversary:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        yahooMsgID:
+          type: string
+          nullable: true
+        msnMsgID2:
+          type: string
+          nullable: true
+        skypeID:
+          type: string
+          nullable: true
+        custom1:
+          type: string
+          nullable: true
+        custom2:
+          type: string
+          nullable: true
+        createdBy:
+          type: string
+          nullable: true
+        createDate:
+          type: string
+          nullable: true
+        phone1_Normalized:
+          type: string
+          nullable: true
+        id:
+          type: string
+          nullable: true
+        caof:
+          type: string
+          nullable: true
+        poip:
+          type: string
+          nullable: true
+        ppos:
+          type: string
+          nullable: true
+        efi:
+          type: string
+          nullable: true
+        tAndc:
+          type: string
+          nullable: true
+        formCO2:
+          type: string
+          nullable: true
+        formC07:
+          type: string
+          nullable: true
+        coi:
+          type: string
+          nullable: true
+        mAndAA:
+          type: string
+          nullable: true
+        br:
+          type: string
+          nullable: true
+        nextofKin:
+          type: string
+          nullable: true
+        gender:
+          type: string
+          nullable: true
+        phoneNumber:
+          type: string
+          nullable: true
+        email:
+          type: string
+          nullable: true
+        contactDetails:
+          type: string
+          nullable: true
+        dateofBirth:
+          type: string
+          nullable: true
+        motherMaidenName:
+          type: string
+          nullable: true
+        pep:
+          type: string
+          nullable: true
+        pat:
+          type: string
+          nullable: true
+        stateofOrigin:
+          type: string
+          nullable: true
+        region:
+          type: string
+          nullable: true
+        rcNo:
+          type: string
+          nullable: true
+        dateofIncorporation:
+          type: string
+          nullable: true
+        occupation:
+          type: string
+          nullable: true
+        employerName:
+          type: string
+          nullable: true
+        employerAddress:
+          type: string
+          nullable: true
+        employerTelephone:
+          type: string
+          nullable: true
+        employerEmail:
+          type: string
+          nullable: true
+        poa:
+          type: string
+          nullable: true
+        preferredOption:
+          type: string
+          nullable: true
+        lga:
+          type: string
+          nullable: true
+        company:
+          type: string
+          nullable: true
+        employmentType:
+          type: string
+          nullable: true
+        bankAccountNumber:
+          type: string
+          nullable: true
+        bvn:
+          type: string
+          nullable: true
+        idNumber:
+          type: string
+          nullable: true
+        meansofIDExpirationDate:
+          type: string
+          nullable: true
+        nextofKinName:
+          type: string
+          nullable: true
+        nextofKinRelationship:
+          type: string
+          nullable: true
+        nextofKinContactAddress:
+          type: string
+          nullable: true
+        nextofKinPhoneNo:
+          type: string
+          nullable: true
+        nextofKinEmailAddress:
+          type: string
+          nullable: true
+        meansofID:
+          type: string
+          nullable: true
+        bankName:
+          type: string
+          nullable: true
+        customerBVN:
+          type: string
+          nullable: true
+        riskinessLevel:
+          type: string
+          nullable: true
+        referralOfficer:
+          type: string
+          nullable: true
+        vNUBAN:
+          type: string
+          nullable: true
+        signatoryFirstname:
+          type: string
+          nullable: true
+        signatoryLastname:
+          type: string
+          nullable: true
+        signatoryBirthdate:
+          type: string
+          nullable: true
+        signatoryGender:
+          type: string
+          nullable: true
+        signatorySourceOfWealth:
+          type: string
+          nullable: true
+        meansOfIDIssueDate:
+          type: string
+          nullable: true
+        signatoryOccupation:
+          type: string
+          nullable: true
+      additionalProperties: false
+    GetCustomerIdByPhoneNumberResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+      additionalProperties: false
+    GetHistoryResponseModel:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/StockHistory'
+          nullable: true
+      additionalProperties: false
+    GetInfraDayStreamingData:
+      type: object
+      properties:
+        price:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        turnover:
+          type: string
+          nullable: true
+        high:
+          type: string
+          nullable: true
+        low:
+          type: string
+          nullable: true
+        openingPrice:
+          type: string
+          nullable: true
+        closingPrice:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date-time
+      additionalProperties: false
+    GetInfraDayStreamingResponseModel:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/GetInfraDayStreamingData'
+          nullable: true
+      additionalProperties: false
+    GetVirtualAccountData:
+      type: object
+      properties:
+        accountName:
+          type: string
+          nullable: true
+        bankName:
+          type: string
+          nullable: true
+        accountNumber:
+          type: string
+          nullable: true
+      additionalProperties: false
+    InfowareData:
+      type: object
+      properties:
+        camId:
+          type: string
+          nullable: true
+        cosecId:
+          type: string
+          nullable: true
+        cscsAcquired:
+          type: boolean
+        cscsAcquiredDate:
+          type: string
+          format: date-time
+        cscsData:
+          $ref: '#/components/schemas/CustomerCSCSData'
+        vnuban:
+          type: string
+          nullable: true
+        vnubanUpdatHasError:
+          type: boolean
+        triggerID:
+          type: integer
+          format: int32
+        isKYCDocumentProvided:
+          type: boolean
+        dmaRegistered:
+          type: boolean
+        dcsRegistered:
+          type: boolean
+        stopCosecAccountCreation:
+          type: boolean
+        stopCamAccountCreation:
+          type: boolean
+      additionalProperties: false
+    InfradayPriceData:
+      type: object
+      properties:
+        price:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        turnover:
+          type: string
+          nullable: true
+        high:
+          type: string
+          nullable: true
+        low:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date-time
+      additionalProperties: false
+    InsertCPTransactionReqDto:
+      required:
+      - amount
+      - userID
+      type: object
+      properties:
+        userID:
+          type: string
+        cpid:
+          type: string
+          nullable: true
+        amount:
+          type: number
+          format: double
+      additionalProperties: false
+    InsertCPTransactionResDto:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        cpTransactionID:
+          type: string
+          nullable: true
+      additionalProperties: false
+    IntradayNGXModel:
+      type: object
+      properties:
+        calculateChangePercent:
+          type: number
+          format: double
+          nullable: true
+        symbol:
+          type: string
+          nullable: true
+        prevClosingPrice:
+          type: number
+          format: double
+          nullable: true
+        openingPrice:
+          type: number
+          format: double
+          nullable: true
+        highPrice:
+          type: number
+          format: double
+          nullable: true
+        lowPrice:
+          type: number
+          format: double
+          nullable: true
+        closePrice:
+          type: number
+          format: double
+          nullable: true
+        change:
+          type: number
+          format: double
+          nullable: true
+        percChange:
+          type: number
+          format: double
+          nullable: true
+        trades:
+          type: integer
+          format: int32
+        volume:
+          type: number
+          format: double
+          nullable: true
+        value:
+          type: number
+          format: double
+          nullable: true
+        market:
+          type: string
+          nullable: true
+        sector:
+          type: string
+          nullable: true
+        company2:
+          type: string
+          nullable: true
+        tradeDate:
+          type: string
+          nullable: true
+        dateFetched:
+          type: string
+          format: date-time
+      additionalProperties: false
+    IntradayPriceOldResponseModel:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/InfradayPriceData'
+          nullable: true
+        isCache:
+          type: boolean
+      additionalProperties: false
+    IntradayPriceResponseModel:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/IntradayNGXModel'
+          nullable: true
+        isCache:
+          type: boolean
+      additionalProperties: false
+    IsHtml:
+      enum:
+      - 0
+      - 1
+      type: integer
+      format: int32
+    IWAPIEnum_APIStatus:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 400
+      - 401
+      - 403
+      - 404
+      - 406
+      - 407
+      - 411
+      - 413
+      - 419
+      - 422
+      - 429
+      - 463
+      - 467
+      - 483
+      - 500
+      type: integer
+      format: int32
+    KYCDocumentDto:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        fileUrl:
+          type: string
+          nullable: true
+        fileType:
+          $ref: '#/components/schemas/KYCFileType'
+        kycFile:
+          $ref: '#/components/schemas/KYCFile'
+        isFileRequireAuth:
+          type: boolean
+      additionalProperties: false
+    KYCDocumentGenericDto:
+      type: object
+      properties:
+        fileForm:
+          type: string
+          format: binary
+          nullable: true
+        fileBase64:
+          maxLength: 2147483647
+          type: string
+          nullable: true
+        fileUrl:
+          type: string
+          nullable: true
+        fileType:
+          $ref: '#/components/schemas/KYCFileType'
+        kycFile:
+          $ref: '#/components/schemas/KYCFile'
+        isFileRequireAuth:
+          type: boolean
+      additionalProperties: false
+    KYCDocumentMeta:
+      type: object
+      properties:
+        fileType:
+          $ref: '#/components/schemas/KYCFileType'
+        kycFile:
+          $ref: '#/components/schemas/KYCFile'
+        comment:
+          type: string
+          nullable: true
+      additionalProperties: false
+    KYCFile:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      type: integer
+      format: int32
+    KYCFileType:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      type: integer
+      format: int32
+    ListCommercialPapersResDto:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CommercialPaperData'
+          nullable: true
+      additionalProperties: false
+    MarketStatusData:
+      type: object
+      properties:
+        mktStatus1:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MarketStatusResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/MarketStatusData'
+      additionalProperties: false
+    MDAdvancersAndDeclinersData:
+      type: object
+      properties:
+        advancingIssues:
+          type: string
+          nullable: true
+        advancingIssuesPercentage:
+          type: string
+          nullable: true
+        decliningIssues:
+          type: string
+          nullable: true
+        decliningIssuesPercentage:
+          type: string
+          nullable: true
+        unchangedIssues:
+          type: string
+          nullable: true
+        unchangedIssuesPercentage:
+          type: string
+          nullable: true
+        newHighs:
+          type: string
+          nullable: true
+        newLows:
+          type: string
+          nullable: true
+        upVolume:
+          type: string
+          nullable: true
+        downVolume:
+          type: string
+          nullable: true
+        unchangedVolume:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDAdvancersAndDeclinersResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDAdvancersAndDeclinersData'
+          nullable: true
+      additionalProperties: false
+    MDAllStockData:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date-time
+        symbol:
+          type: string
+          nullable: true
+        symbolOld:
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+        sector:
+          type: string
+          nullable: true
+        pClose:
+          type: string
+          nullable: true
+        open:
+          type: string
+          nullable: true
+        high:
+          type: string
+          nullable: true
+        low:
+          type: string
+          nullable: true
+        spread:
+          type: string
+          nullable: true
+        close:
+          type: string
+          nullable: true
+        sign:
+          type: string
+          nullable: true
+        change:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        value:
+          type: string
+          nullable: true
+        changePercent:
+          type: string
+          nullable: true
+        averagePrice:
+          type: string
+          nullable: true
+        weekHigh52:
+          type: string
+          nullable: true
+        weekLow52:
+          type: string
+          nullable: true
+        earningsPerShare:
+          type: string
+          nullable: true
+        peRatio:
+          type: string
+          nullable: true
+        mktSegment:
+          type: string
+          nullable: true
+        isinCode:
+          type: string
+          nullable: true
+        currency:
+          type: string
+          nullable: true
+          readOnly: true
+        iconUrl:
+          type: string
+          nullable: true
+        isHidden:
+          type: boolean
+      additionalProperties: false
+    MDAllStockListResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDAllStockData'
+          nullable: true
+      additionalProperties: false
+    MDASIMarketSummaryData:
+      type: object
+      properties:
+        stockCode:
+          type: string
+          nullable: true
+        percentageChg:
+          type: string
+          nullable: true
+        price:
+          type: string
+          nullable: true
+        mktCap:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        valueTraded:
+          type: string
+          nullable: true
+        noOfDeals:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDASIMarketSummaryPayload:
+      required:
+      - date
+      - symbol
+      type: object
+      properties:
+        symbol:
+          type: string
+        date:
+          type: string
+          format: date-time
+      additionalProperties: false
+    MDASIMarketSummaryResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDASIMarketSummaryData'
+          nullable: true
+      additionalProperties: false
+    MDBidData:
+      type: object
+      properties:
+        price:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        orderCount:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDBidResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDBidData'
+          nullable: true
+      additionalProperties: false
+    MDFnID1:
+      enum:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      type: integer
+      format: int32
+    MDGetMarketActivityResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDMarketActivityData'
+          nullable: true
+      additionalProperties: false
+    MDGetMetricForAStockResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDGetOffersForAStockData'
+          nullable: true
+      additionalProperties: false
+    MDGetMostRecentMarketActivityData:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        stockCode:
+          type: string
+          nullable: true
+        board:
+          type: string
+          nullable: true
+        price:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        grossTradeAmt:
+          type: string
+          nullable: true
+        yield:
+          type: string
+          nullable: true
+        tradeDate:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDGetMostRecentMarketActivityResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDGetMostRecentMarketActivityData'
+          nullable: true
+      additionalProperties: false
+    MDGetOffersForAStockData:
+      type: object
+      properties:
+        price:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        orderCount:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDGetSymbolData:
+      type: object
+      properties:
+        symbol:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDGetSymbolResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDGetSymbolData'
+          nullable: true
+      additionalProperties: false
+    MDMarketActivityData:
+      type: object
+      properties:
+        symbol:
+          type: string
+          nullable: true
+        board:
+          type: string
+          nullable: true
+        price:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        grossTradeAmt:
+          type: string
+          nullable: true
+        yield:
+          type: string
+          nullable: true
+        lstTradeDate:
+          type: string
+          nullable: true
+        id:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDStockBySectorData:
+      type: object
+      properties:
+        sector:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        trades:
+          type: string
+          nullable: true
+        value:
+          type: string
+          nullable: true
+        tradeDate:
+          type: string
+          nullable: true
+        sectorID:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDStockBySectorResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDStockBySectorData'
+          nullable: true
+      additionalProperties: false
+    MDStockMetricData:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        submittedDate:
+          type: string
+          format: date-time
+        stockCode:
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+        sector:
+          type: string
+          nullable: true
+        lClose:
+          type: string
+          nullable: true
+        price:
+          type: string
+          nullable: true
+        date:
+          type: string
+          nullable: true
+        change:
+          type: string
+          nullable: true
+        percentChange:
+          type: string
+          nullable: true
+        metricType:
+          $ref: '#/components/schemas/MDFnID1'
+        enviroment:
+          $ref: '#/components/schemas/GeneralEnviroment'
+        isCacheData:
+          type: boolean
+      additionalProperties: false
+    MDStockMetricResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDStockMetricData'
+          nullable: true
+      additionalProperties: false
+    MDStockQuotesData:
+      type: object
+      properties:
+        date:
+          type: string
+          nullable: true
+        lClose:
+          type: string
+          nullable: true
+        price:
+          type: string
+          nullable: true
+        change:
+          type: string
+          nullable: true
+        percentChange:
+          type: string
+          nullable: true
+        low:
+          type: string
+          nullable: true
+        high:
+          type: string
+          nullable: true
+        earningsPerShare:
+          type: string
+          nullable: true
+        peRatio:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        norminalValue:
+          type: string
+          nullable: true
+        weekHigh52:
+          type: string
+          nullable: true
+        weekLow52:
+          type: string
+          nullable: true
+        movingAVG50Dy:
+          type: string
+          nullable: true
+        movingAVG200Dy:
+          type: string
+          nullable: true
+        avgDailyVolume:
+          type: string
+          nullable: true
+        threeMonthChange:
+          type: string
+          nullable: true
+        sixMonthChange:
+          type: string
+          nullable: true
+        twelveMonthChange:
+          type: string
+          nullable: true
+        threeMonthChangePercent:
+          type: string
+          nullable: true
+        sixMonthChangePercent:
+          type: string
+          nullable: true
+        twelveMonthChangePercent:
+          type: string
+          nullable: true
+        institutionalOwnerShip:
+          type: string
+          nullable: true
+        riskFactor:
+          type: string
+          nullable: true
+        dividendYield:
+          type: string
+          nullable: true
+        registrar:
+          type: string
+          nullable: true
+        sector:
+          type: string
+          nullable: true
+        companyInfo:
+          type: string
+          nullable: true
+        sharesOutstanding:
+          type: string
+          nullable: true
+        trades:
+          type: string
+          nullable: true
+        beta:
+          type: string
+          nullable: true
+        valueOfTrades:
+          type: string
+          nullable: true
+        marketCap:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDStockQuotesResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDStockQuotesData'
+          nullable: true
+      additionalProperties: false
+    MDSymbolDetailData:
+      type: object
+      properties:
+        last:
+          type: string
+          nullable: true
+        change:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        bidPrice:
+          type: string
+          nullable: true
+        askPrice:
+          type: string
+          nullable: true
+        bidVolume:
+          type: string
+          nullable: true
+        askVolume:
+          type: string
+          nullable: true
+        dayHi:
+          type: string
+          nullable: true
+        dayLo:
+          type: string
+          nullable: true
+        v52WkHi:
+          type: string
+          nullable: true
+        v52WkLo:
+          type: string
+          nullable: true
+        marketCap:
+          type: string
+          nullable: true
+        pe:
+          type: string
+          nullable: true
+        es:
+          type: string
+          nullable: true
+        nextEarningsDate:
+          type: string
+          nullable: true
+        divYield:
+          type: string
+          nullable: true
+        declaredDiv:
+          type: string
+          nullable: true
+        exDivDate:
+          type: string
+          nullable: true
+        divPayDate:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDSymbolDetailResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/MDSymbolDetailData'
+      additionalProperties: false
+    MDTopMoversByValueData:
+      type: object
+      properties:
+        stockCode:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        value:
+          type: string
+          nullable: true
+        price:
+          type: string
+          nullable: true
+        chg:
+          type: string
+          nullable: true
+        percentageChg:
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+      additionalProperties: false
+    MDTopMoversByValueResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MDTopMoversByValueData'
+          nullable: true
+      additionalProperties: false
+    MoneyMarketPerformanceData:
+      type: object
+      properties:
+        valueDate:
+          type: string
+          format: date-time
+        custAID:
+          type: string
+          nullable: true
+        unitsOutstanding:
+          type: number
+          format: double
+        prevGrossIncome:
+          type: number
+          format: double
+        grossIncome:
+          type: number
+          format: double
+        fees:
+          type: number
+          format: double
+        dailyIncome:
+          type: number
+          format: double
+        interestDistributed:
+          type: number
+          format: double
+        dailyFactor:
+          type: number
+          format: double
+        currentAnnualizedYield:
+          type: number
+          format: double
+        _30DaysRollingAverageYield:
+          type: number
+          format: double
+      additionalProperties: false
+    MoneyMarketPerformanceResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MoneyMarketPerformanceData'
+          nullable: true
+      additionalProperties: false
+    MutualFundPerformanceData:
+      type: object
+      properties:
+        mfCode:
+          type: string
+          nullable: true
+        custAID:
+          type: string
+          nullable: true
+        valuationDate:
+          type: string
+          format: date-time
+        bidPrice:
+          type: number
+          format: double
+        offerPrice:
+          type: number
+          format: double
+        dividend:
+          type: number
+          format: double
+      additionalProperties: false
+    MutualFundPerformanceResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MutualFundPerformanceData'
+          nullable: true
+      additionalProperties: false
+    NewsModel:
+      type: object
+      properties:
+        title:
+          type: string
+          nullable: true
+        updated:
+          type: string
+          format: date-time
+        url:
+          type: string
+          nullable: true
+        type_of_Submission:
+          type: string
+          nullable: true
+      additionalProperties: false
+    NewsResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        corporateDisclosures:
+          type: array
+          items:
+            $ref: '#/components/schemas/NewsModel'
+          nullable: true
+        dealings:
+          type: array
+          items:
+            $ref: '#/components/schemas/NewsModel'
+          nullable: true
+        financeStatements:
+          type: array
+          items:
+            $ref: '#/components/schemas/NewsModel'
+          nullable: true
+      additionalProperties: false
+    OfferPricesYieldResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          nullable: true
+      additionalProperties: false
+    OtpPayload:
+      required:
+      - bvn
+      - otp
+      type: object
+      properties:
+        bvn:
+          type: string
+        otp:
+          type: string
+      additionalProperties: false
+    Out_Result_Base:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+      additionalProperties: false
+    Out_Result_Base_400:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+      additionalProperties: false
+    PayoutVerifyTransaction:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        beneficiaryAccountName:
+          type: string
+          nullable: true
+        resolvedAccountName:
+          type: string
+          nullable: true
+        beneficiaryNuban:
+          type: string
+          nullable: true
+        merchantId:
+          type: number
+          format: double
+        vnubantxId:
+          type: number
+          format: double
+        bankCode:
+          type: string
+          nullable: true
+        bankCodeScheme:
+          type: string
+          nullable: true
+        currency:
+          type: string
+          nullable: true
+        narration:
+          type: string
+          nullable: true
+        amount:
+          type: number
+          format: double
+        transactionDate:
+          type: string
+          nullable: true
+        payoutReference:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        callbackUrl:
+          type: string
+          nullable: true
+        metaData:
+          type: string
+          nullable: true
+        createdBy:
+          type: string
+          nullable: true
+        updatedBy:
+          type: string
+          nullable: true
+        payoutFeeId:
+          type: number
+          format: double
+        payoutFee:
+          type: number
+          format: double
+        feeStatus:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+        updatedAt:
+          type: string
+          nullable: true
+        merchantName:
+          type: string
+          nullable: true
+        sourceNuban:
+          type: string
+          nullable: true
+        sourceBankCode:
+          type: string
+          nullable: true
+        fee:
+          type: number
+          format: double
+        uniqueReference:
+          type: string
+          nullable: true
+        nipSessionId:
+          type: string
+          nullable: true
+        transactionStatus:
+          type: string
+          nullable: true
+        userMessage:
+          type: string
+          nullable: true
+        vnuban:
+          type: string
+          nullable: true
+        payoutDate:
+          type: string
+          nullable: true
+        openingBalance:
+          type: number
+          format: double
+          nullable: true
+        closingBalance:
+          type: number
+          format: double
+          nullable: true
+        accountEmail:
+          type: string
+          nullable: true
+      additionalProperties: false
+    PlaceTradePayloadDto:
+      required:
+      - sDateLimit
+      - sEffectiveDate
+      - smspin
+      - sOrderType
+      - sPriceLimit
+      - sTimeInForce
+      - stockCode
+      - sTradeAction
+      - sUnits
+      - userId
+      type: object
+      properties:
+        smspin:
+          type: integer
+          format: int32
+        userId:
+          type: string
+        stockCode:
+          type: string
+        sTradeAction:
+          $ref: '#/components/schemas/sTradeAction'
+        sUnits:
+          type: number
+          format: double
+        sOrderType:
+          $ref: '#/components/schemas/sOrderType'
+        sPriceLimit:
+          type: number
+          format: double
+        sTimeInForce:
+          $ref: '#/components/schemas/sTimeInForce'
+        sDateLimit:
+          type: string
+          format: date-time
+        sEffectiveDate:
+          type: string
+          format: date-time
+      additionalProperties: false
+    PlaceTradeResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/PlaceTradeResponseData'
+      additionalProperties: false
+    PlaceTradeResponseData:
+      type: object
+      properties:
+        custAID:
+          type: string
+          nullable: true
+        cscsAcctNumber:
+          type: string
+          nullable: true
+        symbol:
+          type: string
+          nullable: true
+        accountBalance:
+          type: string
+          nullable: true
+        price:
+          type: string
+          nullable: true
+        txnType:
+          type: string
+          nullable: true
+        units:
+          type: string
+          nullable: true
+        orderType:
+          type: string
+          nullable: true
+        timeInForce:
+          type: string
+          nullable: true
+        estimatedValue:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+        priceLimit:
+          type: string
+          nullable: true
+        instructions:
+          type: string
+          nullable: true
+        dateLimit:
+          type: string
+          nullable: true
+        ticketID:
+          type: string
+          nullable: true
+        currentPrice:
+          type: string
+          nullable: true
+        effectiveDate:
+          type: string
+          nullable: true
+        emailAddress:
+          type: string
+          nullable: true
+        tradePIN:
+          type: string
+          nullable: true
+        errorStatus:
+          type: string
+          nullable: true
+        errMsg:
+          type: string
+          nullable: true
+        successfail:
+          type: string
+          nullable: true
+      additionalProperties: false
+    PlatformEnum:
+      enum:
+      - 0
+      - 1
+      - 2
+      type: integer
+      format: int32
+    PortfolioAPISummaryData:
+      type: object
+      properties:
+        userStocks:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserStock'
+          nullable: true
+        userFunds:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioFundsData'
+          nullable: true
+        stocksBySectors:
+          type: array
+          items:
+            $ref: '#/components/schemas/StocksBySector'
+          nullable: true
+        userStockMetadata:
+          $ref: '#/components/schemas/UserStockMetadata'
+      additionalProperties: false
+    PortfolioAPISummaryResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/PortfolioAPISummaryData'
+      additionalProperties: false
+    PortfolioFundsData:
+      type: object
+      properties:
+        productName:
+          type: string
+          nullable: true
+        productCode:
+          type: string
+          nullable: true
+        productType:
+          type: string
+          nullable: true
+        totalAssetValue:
+          type: number
+          format: double
+        valuationDate:
+          type: string
+          nullable: true
+      additionalProperties: false
+    PreRegistration:
+      type: object
+      properties:
+        firebaseToken:
+          type: string
+          nullable: true
+        telephone:
+          type: string
+          nullable: true
+        othernames:
+          type: string
+          nullable: true
+        firstName:
+          type: string
+          nullable: true
+        surname:
+          type: string
+          nullable: true
+      additionalProperties: false
+    RateCommissionData:
+      type: object
+      properties:
+        valueDate:
+          type: string
+          nullable: true
+        customerID:
+          type: string
+          nullable: true
+        stockCode:
+          type: string
+          nullable: true
+        units:
+          type: string
+          nullable: true
+        unitPrice:
+          type: string
+          nullable: true
+        consideration:
+          type: string
+          nullable: true
+        commision:
+          type: string
+          nullable: true
+        txnType:
+          type: string
+          nullable: true
+      additionalProperties: false
+    RateCommissionResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/RateCommissionData'
+          nullable: true
+      additionalProperties: false
+    RedeemResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        reference:
+          type: string
+          nullable: true
+      additionalProperties: false
+    SendMailPayload:
+      required:
+      - body
+      - destinationEmail
+      - isHtml
+      - subject
+      type: object
+      properties:
+        destinationEmail:
+          type: string
+        subject:
+          type: string
+        body:
+          type: string
+        isHtml:
+          $ref: '#/components/schemas/IsHtml'
+      additionalProperties: false
+    SettlementType:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      type: integer
+      format: int32
+    Sex:
+      enum:
+      - 0
+      - 1
+      - 2
+      type: integer
+      format: int32
+    sOrderType:
+      enum:
+      - 49
+      - 50
+      - 51
+      - 52
+      type: integer
+      format: int32
+    StatementGenerationReqDto:
+      required:
+      - csmorbmord
+      - custaid
+      - endDate
+      - startDate
+      type: object
+      properties:
+        startDate:
+          type: string
+        endDate:
+          type: string
+        csmorbmord:
+          type: string
+        custaid:
+          type: string
+        fundCode:
+          type: string
+          nullable: true
+      additionalProperties: false
+    StatementGenerationResponseDto:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        action:
+          type: string
+          nullable: true
+        downloadLink:
+          type: string
+          nullable: true
+      additionalProperties: false
+    StatementPortfolioDto:
+      type: object
+      properties:
+        userid:
+          type: string
+          nullable: true
+      additionalProperties: false
+    StatementRedeemDetailsDto:
+      type: object
+      properties:
+        userId:
+          type: string
+          nullable: true
+        amount:
+          type: number
+          format: double
+        fundCode:
+          type: string
+          nullable: true
+        narration:
+          type: string
+          nullable: true
+      additionalProperties: false
+    StatementRedeemDto:
+      type: object
+      properties:
+        userId:
+          type: string
+          nullable: true
+        amount:
+          type: number
+          format: double
+        fundCode:
+          type: string
+          nullable: true
+        narration:
+          type: string
+          nullable: true
+        reference:
+          type: string
+          nullable: true
+      additionalProperties: false
+    StatementWithdrawalRequestDto:
+      type: object
+      properties:
+        amount:
+          type: number
+          format: double
+      additionalProperties: false
+    StatementWithdrawalResponseDto:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        reference:
+          type: string
+          nullable: true
+      additionalProperties: false
+    sTimeInForce:
+      enum:
+      - 0
+      - 1
+      - 3
+      - 4
+      - 6
+      type: integer
+      format: int32
+    Stkb_PortfolioData:
+      type: object
+      properties:
+        purchaseDate:
+          type: string
+          nullable: true
+        customerAcct:
+          type: string
+          nullable: true
+        stockCode:
+          type: string
+          nullable: true
+        units:
+          type: string
+          nullable: true
+        balance:
+          type: string
+          nullable: true
+      additionalProperties: false
+    Stkb_PortfolioResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Stkb_PortfolioData'
+          nullable: true
+      additionalProperties: false
+    STKB_QUOTESData:
+      type: object
+      properties:
+        stockCode:
+          type: string
+          nullable: true
+        date:
+          type: string
+          nullable: true
+        price:
+          type: string
+          nullable: true
+      additionalProperties: false
+    STKB_QUOTESResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/STKB_QUOTESData'
+          nullable: true
+      additionalProperties: false
+    StockDateRangePayload:
+      required:
+      - fromDate
+      - symbol
+      - toDate
+      type: object
+      properties:
+        symbol:
+          type: string
+        fromDate:
+          type: string
+          format: date-time
+        toDate:
+          type: string
+          format: date-time
+      additionalProperties: false
+    StockHistory:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        stockCode:
+          type: string
+          nullable: true
+        price:
+          type: string
+          nullable: true
+        low:
+          type: string
+          nullable: true
+        high:
+          type: string
+          nullable: true
+        open:
+          type: string
+          nullable: true
+        close:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date-time
+        updatedDate:
+          type: string
+          format: date-time
+      additionalProperties: false
+    StockListData:
+      type: object
+      properties:
+        securityFullName:
+          type: string
+          nullable: true
+        sector:
+          type: string
+          nullable: true
+        avgDailyVolume:
+          type: string
+          nullable: true
+        movingAvg50Day:
+          type: string
+          nullable: true
+        movingAvg200Day:
+          type: string
+          nullable: true
+        priceChang3Months:
+          type: string
+          nullable: true
+        priceChang6Months:
+          type: string
+          nullable: true
+        priceChang12Months:
+          type: string
+          nullable: true
+        currentPriceChangeFrmRefDIff:
+          type: string
+          nullable: true
+        isHighlighted:
+          type: string
+          nullable: true
+        dailyVolumeFormatted:
+          type: string
+          nullable: true
+        dailyValueFormatted:
+          type: string
+          nullable: true
+        arrowSign:
+          type: string
+          nullable: true
+        percentOfChange:
+          type: string
+          nullable: true
+        percentOfChangeFormated:
+          type: string
+          nullable: true
+        changenPercent:
+          type: string
+          nullable: true
+        week52Range:
+          type: string
+          nullable: true
+        daysRange:
+          type: string
+          nullable: true
+        priceYieldLimits:
+          type: string
+          nullable: true
+        colorBrush:
+          type: string
+          nullable: true
+        colorBrushWithBlack:
+          type: string
+          nullable: true
+        eps:
+          type: string
+          nullable: true
+        sharesOutstanding:
+          type: string
+          nullable: true
+        marketCap:
+          type: string
+          nullable: true
+        tradeSize:
+          type: string
+          nullable: true
+        bid:
+          type: string
+          nullable: true
+        ask:
+          type: string
+          nullable: true
+        bidSize:
+          type: string
+          nullable: true
+        askSize:
+          type: string
+          nullable: true
+        bidAskSize:
+          type: string
+          nullable: true
+        bidsNumber:
+          type: string
+          nullable: true
+        offersNumber:
+          type: string
+          nullable: true
+        updateDate:
+          type: string
+          nullable: true
+        sessionName:
+          type: string
+          nullable: true
+        board:
+          type: string
+          nullable: true
+        securityName:
+          type: string
+          nullable: true
+        refPrice:
+          type: string
+          nullable: true
+        openingPrice:
+          type: string
+          nullable: true
+        noop:
+          type: string
+          nullable: true
+        nocp:
+          type: string
+          nullable: true
+        highPrice:
+          type: string
+          nullable: true
+        lowPrice:
+          type: string
+          nullable: true
+        changeFromRef:
+          type: string
+          nullable: true
+        openingQty:
+          type: string
+          nullable: true
+        chgPercentage:
+          type: string
+          nullable: true
+        totalSharesTradedToday:
+          type: string
+          nullable: true
+        totalSecValueTradedToday:
+          type: string
+          nullable: true
+        lastPrice:
+          type: string
+          nullable: true
+        tradeDate:
+          type: string
+          nullable: true
+        price:
+          type: string
+          nullable: true
+        volume:
+          type: string
+          nullable: true
+        change:
+          type: string
+          nullable: true
+        tradeVolume:
+          type: string
+          nullable: true
+        settleDate:
+          type: string
+          nullable: true
+        securityTrdStatus:
+          type: string
+          nullable: true
+        closingPrice:
+          type: string
+          nullable: true
+        settlementPrice:
+          type: string
+          nullable: true
+        tradingHighPrice:
+          type: string
+          nullable: true
+        tradingLowPrice:
+          type: string
+          nullable: true
+        waPrice:
+          type: string
+          nullable: true
+        tradesCountToday:
+          type: string
+          nullable: true
+        unadjPrevClosePrice:
+          type: string
+          nullable: true
+        prevClosingPrice:
+          type: string
+          nullable: true
+        indicativeOpenPrice:
+          type: string
+          nullable: true
+        top:
+          type: string
+          nullable: true
+        tov:
+          type: string
+          nullable: true
+        tcp:
+          type: string
+          nullable: true
+        tcv:
+          type: string
+          nullable: true
+        indicativeOpenQty:
+          type: string
+          nullable: true
+        indicativeClosePrice:
+          type: string
+          nullable: true
+        indicativeCloseVolume:
+          type: string
+          nullable: true
+        highYield:
+          type: string
+          nullable: true
+        lowYield:
+          type: string
+          nullable: true
+        lastYield:
+          type: string
+          nullable: true
+        wAvgYield:
+          type: string
+          nullable: true
+        openAvgYield:
+          type: string
+          nullable: true
+        closeYield:
+          type: string
+          nullable: true
+        openInterest:
+          type: string
+          nullable: true
+        imbalanceSize:
+          type: string
+          nullable: true
+        imbalanceBuySize:
+          type: string
+          nullable: true
+        imbalanceSellSize:
+          type: string
+          nullable: true
+        id:
+          type: string
+          nullable: true
+        shouldBeShownInPositionsWindow:
+          type: string
+          nullable: true
+        isPriceChanged:
+          type: string
+          nullable: true
+        isTradeVolumeChanged:
+          type: string
+          nullable: true
+        isTradingHighPriceChanged:
+          type: string
+          nullable: true
+        isHighPriceChanged:
+          type: string
+          nullable: true
+        isLowPriceChanged:
+          type: string
+          nullable: true
+        isTradingLowPriceChanged:
+          type: string
+          nullable: true
+        isWAPriceChanged:
+          type: string
+          nullable: true
+        isTotalSecValueTradedTodayChanged:
+          type: string
+          nullable: true
+        isIndicativeOpenPriceChanged:
+          type: string
+          nullable: true
+        isTradesCountTodayChanged:
+          type: string
+          nullable: true
+        isIndicativeOpenQtyChanged:
+          type: string
+          nullable: true
+        userID:
+          type: string
+          nullable: true
+        txnDate:
+          type: string
+          nullable: true
+        dividendYield:
+          type: string
+          nullable: true
+        peRatio:
+          type: string
+          nullable: true
+        sendingTime:
+          type: string
+          nullable: true
+        poBookSecNameChange:
+          type: string
+          nullable: true
+        poBookSecNameChangeForActualObject:
+          type: string
+          nullable: true
+      additionalProperties: false
+    StockListResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/StockListData'
+          nullable: true
+      additionalProperties: false
+    StocksBySector:
+      type: object
+      properties:
+        sector:
+          type: string
+          nullable: true
+        value:
+          type: number
+          format: double
+        percent:
+          type: number
+          format: double
+        symbols:
+          type: array
+          items:
+            type: string
+          nullable: true
+      additionalProperties: false
+    StockTriggerListData:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        clientId:
+          type: string
+          nullable: true
+        symbol:
+          type: string
+          nullable: true
+        attribute:
+          type: string
+          nullable: true
+        condition:
+          type: string
+          nullable: true
+        value:
+          type: number
+          format: double
+        note:
+          type: string
+          nullable: true
+        triggerDate:
+          type: string
+          format: date-time
+        state:
+          type: string
+          nullable: true
+        transactionDate:
+          type: string
+          format: date-time
+      additionalProperties: false
+    StockTriggerListResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/StockTriggerListData'
+          nullable: true
+      additionalProperties: false
+    sTradeAction:
+      enum:
+      - 0
+      - 1
+      - 2
+      type: integer
+      format: int32
+    SubscribeResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        reference:
+          type: string
+          nullable: true
+      additionalProperties: false
+    SvcAttribute:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      type: integer
+      format: int32
+    SvcCondition:
+      enum:
+      - 0
+      - 1
+      - 2
+      type: integer
+      format: int32
+    Svcs_Trigger_User_Status_UpdateDTO:
+      required:
+      - status
+      - userId
+      type: object
+      properties:
+        userId:
+          type: string
+        status:
+          $ref: '#/components/schemas/Svcs_TriggerStatus'
+        tag:
+          type: string
+          nullable: true
+        alias:
+          type: string
+          nullable: true
+      additionalProperties: false
+    Svcs_TriggerStatus:
+      enum:
+      - 0
+      - 1
+      type: integer
+      format: int32
+    Svcs_TriggerUpdatePayloadDto:
+      required:
+      - attribute
+      - condition
+      - delete
+      - note
+      - symbol
+      - userId
+      - value
+      type: object
+      properties:
+        userId:
+          type: string
+        symbol:
+          type: string
+        attribute:
+          $ref: '#/components/schemas/SvcAttribute'
+        condition:
+          $ref: '#/components/schemas/SvcCondition'
+        value:
+          type: number
+          format: double
+        note:
+          type: string
+        delete:
+          type: boolean
+        triggerID:
+          type: integer
+          format: int32
+      additionalProperties: false
+    TradeFee:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+        feeName:
+          type: string
+          nullable: true
+        feeValue:
+          type: number
+          format: double
+        tradeAction:
+          $ref: '#/components/schemas/TradePriceCutAction'
+        tradeType:
+          $ref: '#/components/schemas/TradeSaleAction'
+        lastUpdate:
+          type: string
+          format: date-time
+        feeType:
+          $ref: '#/components/schemas/FeeType'
+        appliesTo:
+          $ref: '#/components/schemas/FeeType'
+      additionalProperties: false
+    TradeFeeCalculatedResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        total:
+          type: number
+          format: double
+        charges:
+          type: number
+          format: double
+        stockPrice:
+          type: number
+          format: double
+        fees:
+          type: object
+          additionalProperties:
+            type: number
+            format: double
+          nullable: true
+      additionalProperties: false
+    TradeFeeResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/TradeFee'
+          nullable: true
+      additionalProperties: false
+    TradePriceCutAction:
+      enum:
+      - 0
+      - 1
+      type: integer
+      format: int32
+    TradeSaleAction:
+      enum:
+      - 0
+      - 1
+      - 2
+      type: integer
+      format: int32
+    TriggerTaskPayload:
+      required:
+      - csmorbmord
+      - customerId
+      - endDate
+      - fundCode
+      - startDate
+      type: object
+      properties:
+        startDate:
+          type: string
+        endDate:
+          type: string
+        csmorbmord:
+          type: string
+        customerId:
+          type: string
+        fundCode:
+          type: string
+      additionalProperties: false
+    UpdateCustomerModel:
+      type: object
+      properties:
+        title:
+          type: string
+          nullable: true
+        permanentAddress:
+          type: string
+          nullable: true
+        governmentArea:
+          type: string
+          nullable: true
+        postalCode:
+          type: string
+          nullable: true
+        telephone:
+          type: string
+          nullable: true
+        bankAcctNumber:
+          type: string
+          nullable: true
+        bankCode:
+          type: string
+          nullable: true
+        nextOfKin:
+          type: string
+          nullable: true
+        nextOfKinPhoneNumber:
+          type: string
+          nullable: true
+        bankAcctName:
+          type: string
+          nullable: true
+        city:
+          type: string
+          nullable: true
+        country:
+          type: string
+          nullable: true
+        firebaseToken:
+          type: string
+          nullable: true
+      additionalProperties: false
+    UpdateExistingPlatformCustomerModelDto:
+      type: object
+      properties:
+        creationType:
+          $ref: '#/components/schemas/AccountCreationType'
+        bioData:
+          $ref: '#/components/schemas/CreateOrUpdateCustomerModelDto'
+      additionalProperties: false
+    UpSertCPReqDto:
+      required:
+      - cpGrowthValue
+      - cpName
+      - entryValue
+      - imageUrl
+      - interestRate
+      - maturityDate
+      - tenor
+      - totalCPValue
+      type: object
+      properties:
+        cpName:
+          type: string
+        totalCPValue:
+          type: number
+          format: double
+        entryValue:
+          type: number
+          format: double
+        interestRate:
+          type: number
+          format: double
+        tenor:
+          type: integer
+          format: int32
+        imageUrl:
+          type: string
+          format: uri
+        cpGrowthValue:
+          type: number
+          format: double
+        maturityDate:
+          type: string
+          format: date-time
+      additionalProperties: false
+    UpSertCPResDto:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        cpid:
+          type: string
+          nullable: true
+      additionalProperties: false
+    UserStock:
+      type: object
+      properties:
+        symbol:
+          type: string
+          nullable: true
+        startValue:
+          type: number
+          format: double
+        sector:
+          type: string
+          nullable: true
+        close:
+          type: string
+          nullable: true
+        mktSegment:
+          type: string
+          nullable: true
+        value:
+          type: number
+          format: double
+        currentValue:
+          type: number
+          format: double
+        valueChange:
+          type: number
+          format: double
+        valueChangePercent:
+          type: number
+          format: double
+        priceChange:
+          type: number
+          format: double
+        priceChangePercent:
+          type: number
+          format: double
+        profit:
+          type: number
+          format: double
+        profit24h:
+          type: number
+          format: double
+        buyPrice:
+          type: number
+          format: double
+        currentPrice:
+          type: number
+          format: double
+        currency:
+          type: string
+          nullable: true
+        restQuantity:
+          type: number
+          format: double
+        name:
+          type: string
+          nullable: true
+      additionalProperties: false
+    UserStockMetadata:
+      type: object
+      properties:
+        stockStartingValue:
+          type: number
+          format: double
+      additionalProperties: false
+    USSDOnboardDto:
+      type: object
+      properties:
+        bvn:
+          type: string
+          description: Bank Verification Number
+          nullable: true
+          example: '1234567890'
+        cosecId:
+          type: string
+          description: COSEC Customer Number
+          nullable: true
+          example: '142000'
+        phoneNumber:
+          type: string
+          description: Phone Number
+          nullable: true
+          example: '07034333333'
+      additionalProperties: false
+    ValidateBVNDataBasic:
+      type: object
+      properties:
+        bvn:
+          type: string
+          nullable: true
+        firstname:
+          type: string
+          nullable: true
+        lastname:
+          type: string
+          nullable: true
+        middlename:
+          type: string
+          nullable: true
+        gender:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+        birthdate:
+          type: string
+          nullable: true
+        photo:
+          type: string
+          nullable: true
+        fieldMatches:
+          $ref: '#/components/schemas/FieldMatchesBasic'
+      additionalProperties: false
+    VNubanUpdatePayload:
+      type: object
+      properties:
+        camid:
+          type: string
+          nullable: true
+        cosecid:
+          type: string
+          nullable: true
+        productid:
+          type: string
+          nullable: true
+        accountname:
+          type: string
+          nullable: true
+        accountno:
+          type: string
+          nullable: true
+      additionalProperties: false
+    WalletFundFeeData:
+      type: object
+      properties:
+        total:
+          type: number
+          format: double
+        amountToBeReceived:
+          type: number
+          format: double
+        fees:
+          type: object
+          additionalProperties:
+            type: number
+            format: double
+          nullable: true
+      additionalProperties: false
+    WalletFundFeeResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/WalletFundFeeData'
+      additionalProperties: false
+    WalletTransactionData:
+      type: object
+      properties:
+        nuban:
+          type: string
+          nullable: true
+        bankCode:
+          type: string
+          nullable: true
+        accountName:
+          type: string
+          nullable: true
+        accountEmail:
+          type: string
+          nullable: true
+        accountMobileNumber:
+          type: string
+          nullable: true
+        isTest:
+          type: integer
+          format: int32
+        accountReference:
+          type: string
+          nullable: true
+        sourceBankCode:
+          type: string
+          nullable: true
+        sourceNuban:
+          type: string
+          nullable: true
+        sourceAccountName:
+          type: string
+          nullable: true
+        amount:
+          type: number
+          format: double
+        fee:
+          type: number
+          format: double
+        currency:
+          type: string
+          nullable: true
+        transactionTime:
+          type: string
+          nullable: true
+        uniqueReference:
+          type: string
+          nullable: true
+        bankReference:
+          nullable: true
+        transactionType:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        settledStatus:
+          type: string
+          nullable: true
+        failureType:
+          nullable: true
+        userMessage:
+          nullable: true
+        bankResponse:
+          nullable: true
+        serviceBankCode:
+          nullable: true
+        sweepStatus:
+          nullable: true
+        isPostedToMifos:
+          nullable: true
+        payoutUserMessage:
+          nullable: true
+        narration:
+          nullable: true
+        meta:
+          type: string
+          nullable: true
+        reconciliationStatus:
+          type: string
+          nullable: true
+        merchantId:
+          type: integer
+          format: int32
+        destinationNuban:
+          nullable: true
+        merchantEmail:
+          type: string
+          nullable: true
+        merchantBusinessName:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+        updatedAt:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        purpose:
+          type: string
+          nullable: true
+      additionalProperties: false
+    WalletTransactionsAPIData:
+      type: object
+      properties:
+        pageInfo:
+          $ref: '#/components/schemas/WovenTransactionsPageInfo'
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/WalletTransactionData'
+          nullable: true
+      additionalProperties: false
+    WalletTransactionsResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/WalletTransactionsAPIData'
+      additionalProperties: false
+    WovenBalance:
+      type: object
+      properties:
+        available_balance:
+          type: number
+          format: double
+        current_balance:
+          type: number
+          format: double
+        pending_balance:
+          type: number
+          format: double
+        brokerage_balance:
+          type: number
+          format: double
+        isBalanceAvailable:
+          type: boolean
+      additionalProperties: false
+    WovenData:
+      type: object
+      properties:
+        vnuban:
+          type: string
+          nullable: true
+        accountNname:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        bank_name:
+          type: string
+          nullable: true
+        walletProvider:
+          type: string
+          nullable: true
+        retryWovenCreation:
+          type: boolean
+      additionalProperties: false
+    WovenPayoutVerifyTransactionResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/PayoutVerifyTransaction'
+      additionalProperties: false
+    WovenTransactionData:
+      type: object
+      properties:
+        nuban:
+          type: string
+          nullable: true
+        bankCode:
+          type: string
+          nullable: true
+        accountName:
+          type: string
+          nullable: true
+        accountEmail:
+          type: string
+          nullable: true
+        accountMobileNumber:
+          type: string
+          nullable: true
+        isTest:
+          type: integer
+          format: int32
+        accountReference:
+          type: string
+          nullable: true
+        sourceBankCode:
+          type: string
+          nullable: true
+        sourceNuban:
+          type: string
+          nullable: true
+        sourceAccountName:
+          type: string
+          nullable: true
+        amount:
+          type: number
+          format: double
+        fee:
+          type: number
+          format: double
+        currency:
+          type: string
+          nullable: true
+        transactionTime:
+          type: string
+          nullable: true
+        transactionDateTime:
+          type: string
+          format: date-time
+        uniqueReference:
+          type: string
+          nullable: true
+        bankReference:
+          nullable: true
+        transactionType:
+          type: string
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        settledStatus:
+          type: string
+          nullable: true
+        failureType:
+          nullable: true
+        userMessage:
+          nullable: true
+        bankResponse:
+          nullable: true
+        serviceBankCode:
+          nullable: true
+        sweepStatus:
+          nullable: true
+        isPostedToMifos:
+          nullable: true
+        payoutUserMessage:
+          nullable: true
+        narration:
+          nullable: true
+        meta:
+          type: string
+          nullable: true
+        reconciliationStatus:
+          type: string
+          nullable: true
+        merchantId:
+          type: integer
+          format: int32
+        destinationNuban:
+          nullable: true
+        merchantEmail:
+          type: string
+          nullable: true
+        merchantBusinessName:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+        updatedAt:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        purpose:
+          type: string
+          nullable: true
+      additionalProperties: false
+    WovenTransactionsAPIData:
+      type: object
+      properties:
+        pageInfo:
+          $ref: '#/components/schemas/WovenTransactionsPageInfo'
+        transactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/WovenTransactionData'
+          nullable: true
+      additionalProperties: false
+    WovenTransactionsPageInfo:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int32
+        currentPage:
+          type: string
+          nullable: true
+        totalPages:
+          type: integer
+          format: int32
+      additionalProperties: false
+    WovenTransactionsResponse:
+      type: object
+      properties:
+        statusID:
+          $ref: '#/components/schemas/IWAPIEnum_APIStatus'
+        statusText:
+          type: string
+          nullable: true
+          readOnly: true
+        statusMessage:
+          type: string
+          nullable: true
+        outValue:
+          type: string
+          nullable: true
+        serviceDown:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/WovenTransactionsAPIData'
+      additionalProperties: false
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      description: The API Key to access the API
+      name: x-api-key
+      in: header
+security:
+- ApiKey: []
 tags:
-- name: "pet"
-  description: "Everything about your Pets"
-  externalDocs:
-    description: "Find out more"
-    url: "http://swagger.io"
-- name: "store"
-  description: "Access to Petstore orders"
-- name: "user"
-  description: "Operations about user"
-  externalDocs:
-    description: "Find out more about our store"
-    url: "http://swagger.io"
-schemes:
-- "https"
-- "http"
+- name: Account
+  description: API Endpoint About Account
+- name: DataMart
+  description: An Endpoint to Manage Datamart Operations.
+- name: Fund
+  description: Fund Subscription and Redemption
+- name: MarketData
+  description: Market Data is data usually provided by the NSE. Through the InfoWARE
+    Platform API, developers can have access to market data information straight from
+    the NSE and real-time.
+- name: Trade
+  description: API call to allow customer place trade on the exchange.
+- name: USSD
+  description: USSD Services
+- name: Subscription
+  description: Subscription Routes Definition
 paths:
-  /pet/{petId}/uploadImage:
+  /api/v1/Account/FundBrokerageAccount:
     post:
       tags:
-      - "pet"
-      summary: "uploads an image"
-      description: ""
-      operationId: "uploadFile"
-      consumes:
-      - "multipart/form-data"
-      produces:
-      - "application/json"
-      parameters:
-      - name: "petId"
-        in: "path"
-        description: "ID of pet to update"
-        required: true
-        type: "integer"
-        format: "int64"
-      - name: "additionalMetadata"
-        in: "formData"
-        description: "Additional data to pass to server"
-        required: false
-        type: "string"
-      - name: "file"
-        in: "formData"
-        description: "file to upload"
-        required: false
-        type: "file"
+      - Account
+      summary: Fund Direct Brokerage Account API
+      requestBody:
+        description: ''
+        content:
+          application/json; x-api-version=1.0:
+            schema:
+              $ref: '#/components/schemas/FundBrokerageAccountPayloadDto'
+          text/json; x-api-version=1.0:
+            schema:
+              $ref: '#/components/schemas/FundBrokerageAccountPayloadDto'
+          application/*+json; x-api-version=1.0:
+            schema:
+              $ref: '#/components/schemas/FundBrokerageAccountPayloadDto'
       responses:
-        200:
-          description: "successful operation"
-          schema:
-            $ref: "#/definitions/ApiResponse"
-      security:
-      - petstore_auth:
-        - "write:pets"
-        - "read:pets"
-  /pet:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BrokerageAccountResponse'
+  /api/v1/Account/WithdrawFromBrokerageAccount:
     post:
       tags:
-      - "pet"
-      summary: "Add a new pet to the store"
-      description: ""
-      operationId: "addPet"
-      consumes:
-      - "application/json"
-      - "application/xml"
-      produces:
-      - "application/json"
-      - "application/xml"
+      - Account
+      summary: Withdraw Direct Brokerage Account API
+      requestBody:
+        description: ''
+        content:
+          application/json; x-api-version=1.0:
+            schema:
+              $ref: '#/components/schemas/FundBrokerageAccountPayloadDto'
+          text/json; x-api-version=1.0:
+            schema:
+              $ref: '#/components/schemas/FundBrokerageAccountPayloadDto'
+          application/*+json; x-api-version=1.0:
+            schema:
+              $ref: '#/components/schemas/FundBrokerageAccountPayloadDto'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BrokerageAccountResponse'
+  /api/v1/Account/AccountBalance/{userId}:
+    get:
+      tags:
+      - Account
+      summary: Get Customer Balances
+      description: "This API is used to retrieve customer account balance.<br /><br\
+        \ /><u>DESCRIPTION OF PARAMETERS</u>\r\n1. userId : This is generated when\
+        \ customer is created"
       parameters:
-      - in: "body"
-        name: "body"
-        description: "Pet object that needs to be added to the store"
+      - name: userId
+        in: path
+        description: ''
         required: true
         schema:
-          $ref: "#/definitions/Pet"
-      responses:
-        405:
-          description: "Invalid input"
-      security:
-      - petstore_auth:
-        - "write:pets"
-        - "read:pets"
-    put:
-      tags:
-      - "pet"
-      summary: "Update an existing pet"
-      description: ""
-      operationId: "updatePet"
-      consumes:
-      - "application/json"
-      - "application/xml"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - in: "body"
-        name: "body"
-        description: "Pet object that needs to be added to the store"
-        required: true
+          type: string
+      - name: forceRefresh
+        in: query
+        description: ''
         schema:
-          $ref: "#/definitions/Pet"
+          type: boolean
+          default: false
       responses:
-        400:
-          description: "Invalid ID supplied"
-        404:
-          description: "Pet not found"
-        405:
-          description: "Validation exception"
-      security:
-      - petstore_auth:
-        - "write:pets"
-        - "read:pets"
-  /pet/findByStatus:
-    get:
-      tags:
-      - "pet"
-      summary: "Finds Pets by status"
-      description: "Multiple status values can be provided with comma separated strings"
-      operationId: "findPetsByStatus"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - name: "status"
-        in: "query"
-        description: "Status values that need to be considered for filter"
-        required: true
-        type: "array"
-        items:
-          type: "string"
-          enum:
-          - "available"
-          - "pending"
-          - "sold"
-          default: "available"
-        collectionFormat: "multi"
-      responses:
-        200:
-          description: "successful operation"
-          schema:
-            type: "array"
-            items:
-              $ref: "#/definitions/Pet"
-        400:
-          description: "Invalid status value"
-      security:
-      - petstore_auth:
-        - "write:pets"
-        - "read:pets"
-  /pet/findByTags:
-    get:
-      tags:
-      - "pet"
-      summary: "Finds Pets by tags"
-      description: "Multiple tags can be provided with comma separated strings. Use\
-        \ tag1, tag2, tag3 for testing."
-      operationId: "findPetsByTags"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - name: "tags"
-        in: "query"
-        description: "Tags to filter by"
-        required: true
-        type: "array"
-        items:
-          type: "string"
-        collectionFormat: "multi"
-      responses:
-        200:
-          description: "successful operation"
-          schema:
-            type: "array"
-            items:
-              $ref: "#/definitions/Pet"
-        400:
-          description: "Invalid tag value"
-      security:
-      - petstore_auth:
-        - "write:pets"
-        - "read:pets"
-      deprecated: true
-  /pet/{petId}:
-    get:
-      tags:
-      - "pet"
-      summary: "Find pet by ID"
-      description: "Returns a single pet"
-      operationId: "getPetById"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - name: "petId"
-        in: "path"
-        description: "ID of pet to return"
-        required: true
-        type: "integer"
-        format: "int64"
-      responses:
-        200:
-          description: "successful operation"
-          schema:
-            $ref: "#/definitions/Pet"
-        400:
-          description: "Invalid ID supplied"
-        404:
-          description: "Pet not found"
-      security:
-      - api_key: []
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BalanceResponse'
+  /api/v1/Customer/CustomerInfo/Create:
     post:
       tags:
-      - "pet"
-      summary: "Updates a pet in the store with form data"
-      description: ""
-      operationId: "updatePetWithForm"
-      consumes:
-      - "application/x-www-form-urlencoded"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - name: "petId"
-        in: "path"
-        description: "ID of pet that needs to be updated"
-        required: true
-        type: "integer"
-        format: "int64"
-      - name: "name"
-        in: "formData"
-        description: "Updated name of the pet"
-        required: false
-        type: "string"
-      - name: "status"
-        in: "formData"
-        description: "Updated status of the pet"
-        required: false
-        type: "string"
+      - Customer
+      summary: Create Customer Information
+      description: "This API does the following things:\r\n            \r\n* Creation\
+        \ of Wallet Account\r\n            \r\n* Creation of CAM Account\r\n     \
+        \       \r\n* Creation of COSEC Account\r\n            \r\n* Register a new\
+        \ User for Trigger notification. Trigger ID is included in the BioData for\
+        \ Infoware\r\n\r\n* AccountType: [string]  IND = Individual; CORP =Corporate.Will\
+        \ default to IND if not specified.\r\n            \r\n* public enum KYCFileType\
+        \ { PassportPhoto =1,  ProofOfAddress =2,  ProofOfId =3  }\r\n           \
+        \ \r\n* Sex {NA/Corp = 0, Male =1, Female =2}\r\n\r\n* appId : a unique Id\
+        \ created after the customer has successfully onboarded on the app\r\n\r\n\
+        * fileUrl: URL to the image container. Url must be absolute i.e it must end\
+        \ with the extension e.g. ‘http://opeyemi.gov.ng/profile-picture.png’\r\n\r\
+        \n* fileType: public enum KYCFileType {Undefined, PassportPhotograph = 1,\
+        \ ProofOfAddress = 2, ProofOfId = 3,Signature = 4}\r\nAllowed file types:\
+        \ .jpeg, .jpg, .png, .pdf\r\n\r\n* kycFile: public enum KYCFile { Undefined,\
+        \ NIN = 1, UtilityBill = 2, DriversLicense = 3, VotersCard = 4, InternationalPassport\
+        \ = 5, Signature =6}\r\n\r\n* isFileRequireAuth: Auth is true if the file\
+        \ is behind a process maker authentication. In auth case, the download http\
+        \ request have an API key appended to the header"
+      requestBody:
+        description: ''
+        content:
+          application/json; x-api-version=1.0:
+            schema:
+              $ref: '#/components/schemas/CreateOrUpdateCustomerModelDto'
+          text/json; x-api-version=1.0:
+            schema:
+              $ref: '#/components/schemas/CreateOrUpdateCustomerModelDto'
+          application/*+json; x-api-version=1.0:
+            schema:
+              $ref: '#/components/schemas/CreateOrUpdateCustomerModelDto'
       responses:
-        405:
-          description: "Invalid input"
-      security:
-      - petstore_auth:
-        - "write:pets"
-        - "read:pets"
-    delete:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/eCustomerDataResponse'
+  /api/v1/Customer/CustomerInfo/BioData/{userId}:
+    get:
       tags:
-      - "pet"
-      summary: "Deletes a pet"
-      description: ""
-      operationId: "deletePet"
-      produces:
-      - "application/json"
-      - "application/xml"
+      - Customer
+      summary: Get Customer Account Information
+      description: "This API is used to get account information of customers.\r\n\r\
+        \n<u>DESCRIPTION OF PARAMETERS</u>\r\n\r\n* userID: A generated string for\
+        \ registered users"
       parameters:
-      - name: "api_key"
-        in: "header"
-        required: false
-        type: "string"
-      - name: "petId"
-        in: "path"
-        description: "Pet id to delete"
+      - name: userId
+        in: path
+        description: ''
         required: true
-        type: "integer"
-        format: "int64"
+        schema:
+          type: string
       responses:
-        400:
-          description: "Invalid ID supplied"
-        404:
-          description: "Pet not found"
-      security:
-      - petstore_auth:
-        - "write:pets"
-        - "read:pets"
-  /store/order:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/eCustomerDataResponse'
+  /api/v1/MarketData/GetStockList:
+    get:
+      tags:
+      - MarketData
+      summary: Get all StockList
+      description: "<b>API call to get the list of all the stock symbols.</b>\r\n\
+        <br />\r\n<br />"
+      parameters:
+      - name: page
+        in: query
+        description: ''
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: size
+        in: query
+        description: ''
+        schema:
+          type: integer
+          format: int32
+          default: 1000
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MDAllStockListResponse'
+  /api/v1/MarketData/Stock/TopGainers:
+    get:
+      tags:
+      - MarketData
+      summary: Get Top Gainers
+      description: "<b>API call to get real time list of top gainers on the E-Business\
+        \ application.</b>\r\n<br />\r\n<br />"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MDStockMetricResponse'
+  /api/v1/MarketData/Stock/TopLoosers:
+    get:
+      tags:
+      - MarketData
+      summary: Get Top Looser
+      description: "<b>API call to get real time information of top losers on the\
+        \ E-Business application.</b>\r\n<br />\r\n<br />"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MDStockMetricResponse'
+  /api/v1/MarketData/Stock/TopVolume:
+    get:
+      tags:
+      - MarketData
+      summary: Get TopVolume
+      description: "<b>API call to get real time top volume of stocks.</b>\r\n<br\
+        \ />\r\n<br />"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MDStockMetricResponse'
+  /api/v1/Trade/CancelTrade/{JobBookingId}:
     post:
       tags:
-      - "store"
-      summary: "Place an order for a pet"
-      description: ""
-      operationId: "placeOrder"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      - "application/xml"
+      - Trade
+      summary: Cancel Trade
+      description: "API call to cancel open orders. When calling this endpoint, there\
+        \ are two possible outcomes or outputs.<br />\r\n1. Trade # {ID} does not\
+        \ exist or has already been cancelled!\r\n2. Cancellation for Trade {ID} has\
+        \ been sent for processing.\r\nThe reason for this is that this API performs\
+        \ a request operation to the market to cancel the trade on the exchange. \r\
+        \nThis means that though the request has been made, the trade might not be\
+        \ cancelled immediately until the \r\nrequest has been processed at the exchange\
+        \ and sent back by the exchange.<br /><br /><u>DESCRIPTION OF PARAMETERS</u><br\
+        \ /><br />\r\nJobBookingID: This is the job booking ID that was generated\
+        \ by the application against the placed order"
       parameters:
-      - in: "body"
-        name: "body"
-        description: "order placed for purchasing the pet"
+      - name: JobBookingId
+        in: path
+        description: ''
         required: true
         schema:
-          $ref: "#/definitions/Order"
+          type: integer
+          format: int32
       responses:
-        200:
-          description: "successful operation"
-          schema:
-            $ref: "#/definitions/Order"
-        400:
-          description: "Invalid Order"
-  /store/order/{orderId}:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Out_Result_Base'
+  /api/v1/Trade/Trade/GetFees/Calculate/{symbol}/{units}:
     get:
       tags:
-      - "store"
-      summary: "Find purchase order by ID"
-      description: "For valid response try integer IDs with value >= 1 and <= 10.\
-        \ Other values will generated exceptions"
-      operationId: "getOrderById"
-      produces:
-      - "application/json"
-      - "application/xml"
+      - Trade
+      summary: Calculate Fees for a Trade Action.  Applicable to Buy Action
       parameters:
-      - name: "orderId"
-        in: "path"
-        description: "ID of pet that needs to be fetched"
-        required: true
-        type: "integer"
-        maximum: 10
-        minimum: 1
-        format: "int64"
-      responses:
-        200:
-          description: "successful operation"
-          schema:
-            $ref: "#/definitions/Order"
-        400:
-          description: "Invalid ID supplied"
-        404:
-          description: "Order not found"
-    delete:
-      tags:
-      - "store"
-      summary: "Delete purchase order by ID"
-      description: "For valid response try integer IDs with positive integer value.\
-        \ Negative or non-integer values will generate API errors"
-      operationId: "deleteOrder"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - name: "orderId"
-        in: "path"
-        description: "ID of the order that needs to be deleted"
-        required: true
-        type: "integer"
-        minimum: 1
-        format: "int64"
-      responses:
-        400:
-          description: "Invalid ID supplied"
-        404:
-          description: "Order not found"
-  /store/inventory:
-    get:
-      tags:
-      - "store"
-      summary: "Returns pet inventories by status"
-      description: "Returns a map of status codes to quantities"
-      operationId: "getInventory"
-      produces:
-      - "application/json"
-      parameters: []
-      responses:
-        200:
-          description: "successful operation"
-          schema:
-            type: "object"
-            additionalProperties:
-              type: "integer"
-              format: "int32"
-      security:
-      - api_key: []
-  /user/createWithArray:
-    post:
-      tags:
-      - "user"
-      summary: "Creates list of users with given input array"
-      description: ""
-      operationId: "createUsersWithArrayInput"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - in: "body"
-        name: "body"
-        description: "List of user object"
+      - name: symbol
+        in: path
+        description: ''
         required: true
         schema:
-          type: "array"
-          items:
-            $ref: "#/definitions/User"
-      responses:
-        default:
-          description: "successful operation"
-  /user/createWithList:
-    post:
-      tags:
-      - "user"
-      summary: "Creates list of users with given input array"
-      description: ""
-      operationId: "createUsersWithListInput"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - in: "body"
-        name: "body"
-        description: "List of user object"
+          type: string
+      - name: units
+        in: path
+        description: ''
         required: true
         schema:
-          type: "array"
-          items:
-            $ref: "#/definitions/User"
+          type: integer
+          format: int32
       responses:
-        default:
-          description: "successful operation"
-  /user/{username}:
-    get:
-      tags:
-      - "user"
-      summary: "Get user by user name"
-      description: ""
-      operationId: "getUserByName"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - name: "username"
-        in: "path"
-        description: "The name that needs to be fetched. Use user1 for testing. "
-        required: true
-        type: "string"
-      responses:
-        200:
-          description: "successful operation"
-          schema:
-            $ref: "#/definitions/User"
-        400:
-          description: "Invalid username supplied"
-        404:
-          description: "User not found"
-    put:
-      tags:
-      - "user"
-      summary: "Updated user"
-      description: "This can only be done by the logged in user."
-      operationId: "updateUser"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - name: "username"
-        in: "path"
-        description: "name that need to be updated"
-        required: true
-        type: "string"
-      - in: "body"
-        name: "body"
-        description: "Updated user object"
-        required: true
-        schema:
-          $ref: "#/definitions/User"
-      responses:
-        400:
-          description: "Invalid user supplied"
-        404:
-          description: "User not found"
-    delete:
-      tags:
-      - "user"
-      summary: "Delete user"
-      description: "This can only be done by the logged in user."
-      operationId: "deleteUser"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - name: "username"
-        in: "path"
-        description: "The name that needs to be deleted"
-        required: true
-        type: "string"
-      responses:
-        400:
-          description: "Invalid username supplied"
-        404:
-          description: "User not found"
-  /user/login:
-    get:
-      tags:
-      - "user"
-      summary: "Logs user into the system"
-      description: ""
-      operationId: "loginUser"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - name: "username"
-        in: "query"
-        description: "The user name for login"
-        required: true
-        type: "string"
-      - name: "password"
-        in: "query"
-        description: "The password for login in clear text"
-        required: true
-        type: "string"
-      responses:
-        200:
-          description: "successful operation"
-          headers:
-            X-Expires-After:
-              type: "string"
-              format: "date-time"
-              description: "date in UTC when token expires"
-            X-Rate-Limit:
-              type: "integer"
-              format: "int32"
-              description: "calls per hour allowed by the user"
-          schema:
-            type: "string"
-        400:
-          description: "Invalid username/password supplied"
-  /user/logout:
-    get:
-      tags:
-      - "user"
-      summary: "Logs out current logged in user session"
-      description: ""
-      operationId: "logoutUser"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters: []
-      responses:
-        default:
-          description: "successful operation"
-  /user:
-    post:
-      tags:
-      - "user"
-      summary: "Create user"
-      description: "This can only be done by the logged in user."
-      operationId: "createUser"
-      consumes:
-      - "application/json"
-      produces:
-      - "application/json"
-      - "application/xml"
-      parameters:
-      - in: "body"
-        name: "body"
-        description: "Created user object"
-        required: true
-        schema:
-          $ref: "#/definitions/User"
-      responses:
-        default:
-          description: "successful operation"
-securityDefinitions:
-  api_key:
-    type: "apiKey"
-    name: "api_key"
-    in: "header"
-  petstore_auth:
-    type: "oauth2"
-    authorizationUrl: "https://petstore.swagger.io/oauth/authorize"
-    flow: "implicit"
-    scopes:
-      read:pets: "read your pets"
-      write:pets: "modify pets in your account"
-definitions:
-  ApiResponse:
-    type: "object"
-    properties:
-      code:
-        type: "integer"
-        format: "int32"
-      type:
-        type: "string"
-      message:
-        type: "string"
-  Category:
-    type: "object"
-    properties:
-      id:
-        type: "integer"
-        format: "int64"
-      name:
-        type: "string"
-    xml:
-      name: "Category"
-  Pet:
-    type: "object"
-    required:
-    - "name"
-    - "photoUrls"
-    properties:
-      id:
-        type: "integer"
-        format: "int64"
-      category:
-        $ref: "#/definitions/Category"
-      name:
-        type: "string"
-        example: "doggie"
-      photoUrls:
-        type: "array"
-        xml:
-          wrapped: true
-        items:
-          type: "string"
-          xml:
-            name: "photoUrl"
-      tags:
-        type: "array"
-        xml:
-          wrapped: true
-        items:
-          xml:
-            name: "tag"
-          $ref: "#/definitions/Tag"
-      status:
-        type: "string"
-        description: "pet status in the store"
-        enum:
-        - "available"
-        - "pending"
-        - "sold"
-    xml:
-      name: "Pet"
-  Tag:
-    type: "object"
-    properties:
-      id:
-        type: "integer"
-        format: "int64"
-      name:
-        type: "string"
-    xml:
-      name: "Tag"
-  Order:
-    type: "object"
-    properties:
-      id:
-        type: "integer"
-        format: "int64"
-      petId:
-        type: "integer"
-        format: "int64"
-      quantity:
-        type: "integer"
-        format: "int32"
-      shipDate:
-        type: "string"
-        format: "date-time"
-      status:
-        type: "string"
-        description: "Order Status"
-        enum:
-        - "placed"
-        - "approved"
-        - "delivered"
-      complete:
-        type: "boolean"
-    xml:
-      name: "Order"
-  User:
-    type: "object"
-    properties:
-      id:
-        type: "integer"
-        format: "int64"
-      username:
-        type: "string"
-      firstName:
-        type: "string"
-      lastName:
-        type: "string"
-      email:
-        type: "string"
-      password:
-        type: "string"
-      phone:
-        type: "string"
-      userStatus:
-        type: "integer"
-        format: "int32"
-        description: "User Status"
-    xml:
-      name: "User"
-externalDocs:
-  description: "Find out more about Swagger"
-  url: "http://swagger.io"
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TradeFeeResponse'
